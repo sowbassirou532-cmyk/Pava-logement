@@ -400,7 +400,7 @@ export function Catalog({ initial }: { initial: PropertyDTO[] }) {
                 p={p}
                 onOpen={() => setSelected(p)}
               />
-              {index === 2 && (
+              {index === Math.min(2, items.length - 1) && (
                 <div className="col-span-full rounded-2xl border border-orange-100 bg-orange-50/70 px-5 py-4 sm:flex sm:items-center sm:justify-between sm:gap-5">
                   <div>
                     <p className="font-extrabold text-[#0a3f44]">
