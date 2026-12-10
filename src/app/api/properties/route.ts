@@ -69,6 +69,9 @@ export async function GET(req: Request) {
   const stay = searchParams.get("stay"); // court | long | both
   const maxBudget = searchParams.get("maxBudget");
   const q = searchParams.get("q");
+  const page = Math.max(1, parseInt(searchParams.get("page") || "1", 10) || 1);
+  const limit = Math.min(24, Math.max(1, parseInt(searchParams.get("limit") || "9", 10) || 9));
+  const offset = (page - 1) * limit;
 
   const conds: any[] = [
     eq(properties.isAvailable, true),
@@ -148,13 +151,16 @@ export async function GET(req: Request) {
     );
   }
 
-  const rows = await db
-    .select()
-    .from(properties)
-    .where(and(...conds))
-    .orderBy(
-      sql`${properties.isFeatured} DESC, ${properties.rating} DESC`
-    );
+  const [rows, countResult] = await Promise.all([
+    db
+      .select()
+      .from(properties)
+      .where(and(...conds))
+      .orderBy(sql`${properties.isFeatured} DESC, ${properties.rating} DESC`)
+      .limit(limit)
+      .offset(offset),
+    db.select({ count: sql<number>`count(*)` }).from(properties).where(and(...conds)),
+  ]);
 
   const result = await Promise.all(
     rows.map(async (row) => ({
@@ -169,6 +175,9 @@ export async function GET(req: Request) {
 
   return NextResponse.json({
     properties: result,
-    count: result.length,
+    count: Number(countResult[0]?.count ?? 0),
+    page,
+    limit,
+    totalPages: Math.ceil(Number(countResult[0]?.count ?? 0) / limit),
   });
 }
