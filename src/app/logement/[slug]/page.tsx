@@ -55,7 +55,7 @@ export default async function DetailPage({ params }: { params: Promise<{ slug: s
           <div className="grid lg:grid-cols-[1.5fr_1fr] gap-8 p-6 sm:p-10">
             <div>
               <h1 className="text-[clamp(1.5rem,3vw,2.2rem)] font-extrabold tracking-tight text-slate-900 leading-tight">{p.title}</h1>
-              <p className="mt-2 flex items-center gap-1.5 font-semibold text-slate-500"><MapPin size={16} /> {p.address}, Dakar · <span className="inline-flex items-center gap-1"><Star size={14} className="fill-amber-400 text-amber-400" /> {(Number(p.rating) / 10).toFixed(1)} ({p.reviewsCount} avis)</span></p>
+              <p className="mt-2 flex items-center gap-1.5 font-semibold text-slate-500"><MapPin size={16} /> {p.address ? `${p.address}, ` : ""}{p.neighborhood}, Dakar</p>
               <div className="mt-5 grid grid-cols-4 gap-2 text-center">
                 {[
                   { icon: BedDouble, v: p.bedrooms, l: "Chambres" },
@@ -73,22 +73,21 @@ export default async function DetailPage({ params }: { params: Promise<{ slug: s
                   <span key={i} className="inline-flex items-center gap-2 rounded-xl bg-teal-50 border border-teal-100 px-3.5 py-2.5 text-[14px] font-semibold"><Check size={15} className="text-emerald-600" /> {a}</span>
                 ))}
               </div>
-              <div className="mt-7 rounded-2xl bg-[#062e32] p-6 text-[14px] text-teal-50/85">
-                <p className="font-extrabold text-white flex items-center gap-2"><ShieldCheck size={18} className="text-emerald-300" /> Garanties PAVA LOGEMENT</p>
-                <ul className="mt-3 space-y-1.5"><li>✓ Visite physique ou vidéo avant tout paiement</li><li>✓ Contrat + reçu Wave / Orange Money</li><li>✓ État des lieux + remise des clés 7j/7</li><li>✓ Assistance WhatsApp pendant tout le séjour : {CONTACT.phones[0]}</li></ul>
+              <div className="mt-7 rounded-2xl border bg-amber-50 p-5 text-[14px] text-amber-950">
+                <p className="font-extrabold">Avant de réserver</p>
+                <p className="mt-2 leading-relaxed">Confirmez la disponibilité, les équipements, les charges et les modalités de paiement avec votre interlocuteur avant tout versement.</p>
               </div>
             </div>
             <div>
               <div className="lg:sticky lg:top-24 rounded-3xl border bg-slate-50/60 p-6">
                 {p.pricePerNight ? <p><span className="text-[26px] font-extrabold">{formatFCFA(p.pricePerNight)}</span> <span className="text-slate-500">/ nuit</span></p> : null}
                 {p.pricePerMonth ? <p className="mt-1"><span className="text-[26px] font-extrabold text-[#E2681B]">{formatFCFA(p.pricePerMonth)}</span> <span className="text-slate-500">/ mois</span></p> : null}
-                <p className="mt-1 text-[13px] font-semibold text-emerald-700">Charges incluses · Ménage départ inclus</p>
-                <a href={WHATSAPP_LINK(`Bonjour PAVA LOGEMENT, je veux réserver : ${p.title} (${p.neighborhood}). Disponible ?`)} target="_blank" className="mt-5 flex items-center justify-center gap-2 rounded-xl bg-[#25D366] py-3.5 font-extrabold text-white hover:brightness-95"><MessageCircle size={18} /> Réserver sur WhatsApp</a>
-                <a href={`tel:${CONTACT.phones[0].replace(/\s/g, "")}`} className="mt-2.5 flex items-center justify-center gap-2 rounded-xl bg-[#0a3f44] py-3.5 font-extrabold text-white hover:bg-[#006b75]">Appeler : {CONTACT.phones[0]}</a>
-                <div className="mt-4 rounded-2xl bg-white border p-4 text-[13px]">
-                  <p className="font-bold">Paiement : Wave · Orange Money · Espèces</p>
-                  <p className="mt-1 text-slate-500">Acompte 30% pour bloquer, solde aux clés avec reçu. Annulation gratuite -72h.</p>
-                </div>
+                {p.serviceMode === "publication" && p.ownerWhatsapp ? (
+                  <a href={`https://wa.me/${p.ownerWhatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(`Bonjour, je vous contacte au sujet de votre annonce PAVA LOGEMENT : ${p.title} à ${p.neighborhood}. https://pavalogementsn.com/logement/${p.slug}`)}`} target="_blank" rel="noreferrer" className="mt-5 flex items-center justify-center gap-2 rounded-xl bg-[#25D366] py-3.5 font-extrabold text-white hover:brightness-95"><MessageCircle size={18} /> Contacter le propriétaire</a>
+                ) : (
+                  <a href={WHATSAPP_LINK(`Bonjour PAVA LOGEMENT, je souhaite des informations sur : ${p.title} (${p.neighborhood}). Disponible ? https://pavalogementsn.com/logement/${p.slug}`)} target="_blank" rel="noreferrer" className="mt-5 flex items-center justify-center gap-2 rounded-xl bg-[#25D366] py-3.5 font-extrabold text-white hover:brightness-95"><MessageCircle size={18} /> Contacter PAVA</a>
+                )}
+                <p className="mt-3 text-center text-[12px] text-slate-500">Disponibilité et conditions à confirmer avant réservation ou paiement.</p>
                 <p className="mt-3 text-center text-[12px] text-slate-400">Réf : {p.slug} · Agence : {CONTACT.address}</p>
               </div>
             </div>
