@@ -140,6 +140,7 @@ export function GestionLocative() {
   const [form, setForm] = useState({
     fullName: "",
     phone: "",
+    serviceMode: "publication",
     email: "",
     propertyType: "Appartement",
     neighborhood: "Almadies",
@@ -315,6 +316,7 @@ export function GestionLocative() {
           body: JSON.stringify({
             fullName: form.fullName,
             phone: form.phone,
+            serviceMode: form.serviceMode,
             email: form.email,
             propertyType: form.propertyType,
             neighborhood: form.neighborhood,
