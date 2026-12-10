@@ -29,6 +29,8 @@ export const properties = pgTable("properties", {
   images: jsonb("images").$type<string[]>().default([]),
   isAvailable: boolean("is_available").default(true),
   isFeatured: boolean("is_featured").default(false),
+  serviceMode: varchar("service_mode", { length: 30 }).notNull().default("accompagnement"),
+  ownerWhatsapp: varchar("owner_whatsapp", { length: 60 }),
   rating: integer("rating").default(48),
   reviewsCount: integer("reviews_count").default(0),
   createdAt: timestamp("created_at").defaultNow(),
@@ -67,6 +69,7 @@ export const ownerLeads = pgTable("owner_leads", {
   fullName: varchar("full_name", { length: 180 }).notNull(),
   phone: varchar("phone", { length: 60 }).notNull(),
   email: varchar("email", { length: 180 }),
+  serviceMode: varchar("service_mode", { length: 30 }).notNull().default("accompagnement"),
 
   propertyType: varchar("property_type", { length: 80 }),
   neighborhood: varchar("neighborhood", { length: 120 }),
