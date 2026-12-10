@@ -9,27 +9,6 @@ import {
   BadgeCheck,
 } from "lucide-react";
 
-function setNativeSelectValue(
-  select: HTMLSelectElement,
-  value: string
-) {
-  const setter = Object.getOwnPropertyDescriptor(
-    HTMLSelectElement.prototype,
-    "value"
-  )?.set;
-
-  if (setter) {
-    setter.call(select, value);
-  } else {
-    select.value = value;
-  }
-
-  select.dispatchEvent(
-    new Event("change", {
-      bubbles: true,
-    })
-  );
-}
 
 export function Hero() {
   return (
@@ -127,12 +106,10 @@ export function Hero() {
               >
                 <Search size={18} />
                 Voir les logements
-              </button>
+              </a>
 
               <a
-                href={WHATSAPP_LINK(
-                  whatsappMessage
-                )}
+                href={WHATSAPP_LINK("Bonjour, je souhaite des informations sur un logement proposé par PAVA.")}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-2xl bg-white px-7 py-3.5 font-extrabold text-[#0a3f44] transition hover:-translate-y-0.5 hover:bg-teal-50"
