@@ -179,6 +179,8 @@ async function approveLead(formData: FormData) {
     description: lead.message || null,
     amenities: lead.furnished ? [lead.furnished] : [],
     images: propertyImages,
+    serviceMode: lead.serviceMode === "publication" ? "publication" : "accompagnement",
+    ownerWhatsapp: lead.serviceMode === "publication" ? lead.phone : null,
     isAvailable: true,
     isFeatured: false,
     rating: 48,
@@ -425,8 +427,10 @@ export default async function AdminPage() {
                           </span>
 
                           <span className="rounded-full border border-teal-100 bg-teal-50 px-3 py-1.5 text-[12px] font-extrabold text-[#006b75]">
-                            {lead.propertyType ||
-                              "Logement"}
+                            {lead.propertyType || "Logement"}
+                          </span>
+                          <span className="rounded-full border bg-slate-100 px-3 py-1.5 text-[12px] font-bold text-slate-600">
+                            {lead.serviceMode === "publication" ? "Publication simple · contact propriétaire" : "Accompagnement PAVA"}
                           </span>
 
                           <span className="text-[12px] text-slate-400">
