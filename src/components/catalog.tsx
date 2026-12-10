@@ -63,6 +63,9 @@ export function Catalog({ initial }: { initial: PropertyDTO[] }) {
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<PropertyDTO | null>(null);
   const [loading, setLoading] = useState(false);
+  const [page, setPage] = useState(1);
+  const [count, setCount] = useState(initial.length);
+  const pageSize = 9;
 
   useEffect(() => {
     const t = setTimeout(async () => {
@@ -96,6 +99,9 @@ export function Catalog({ initial }: { initial: PropertyDTO[] }) {
           params.set("q", query.trim());
         }
 
+        params.set("page", String(page));
+        params.set("limit", String(pageSize));
+
         const res = await fetch(
           `/api/properties?${params.toString()}`
         );
@@ -108,6 +114,7 @@ export function Catalog({ initial }: { initial: PropertyDTO[] }) {
 
         if (data.properties) {
           setItems(data.properties);
+          setCount(data.count ?? data.properties.length);
         }
       } catch (error) {
         console.error("Erreur catalogue :", error);
@@ -117,9 +124,13 @@ export function Catalog({ initial }: { initial: PropertyDTO[] }) {
     }, 350);
 
     return () => clearTimeout(t);
+  }, [type, quartier, stay, budget, customBudget, query, page]);
+
+  useEffect(() => {
+    setPage(1);
   }, [type, quartier, stay, budget, customBudget, query]);
 
-  const count = items.length;
+  const totalPages = Math.max(1, Math.ceil(count / pageSize));
   const isCustomBudget = budget === "custom";
 
   const courtBudgetOptions = [
@@ -335,6 +346,14 @@ export function Catalog({ initial }: { initial: PropertyDTO[] }) {
         </div>
       </div>
 
+      <div className="mt-4 flex flex-col gap-3 rounded-2xl border border-orange-100 bg-orange-50/60 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p className="text-[14px] font-extrabold text-[#0a3f44]">Vous êtes propriétaire à Dakar ?</p>
+          <p className="text-[12px] text-slate-600">Confiez votre logement à PAVA. Les informations seront examinées avant publication.</p>
+        </div>
+        <a href="#gestion" className="inline-flex shrink-0 items-center justify-center rounded-xl bg-[#0a3f44] px-4 py-2.5 text-[13px] font-extrabold text-white transition hover:bg-[#006b75]">Proposer mon logement</a>
+      </div>
+
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <p className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 border border-teal-100 px-3.5 py-1.5 text-[13px] font-bold text-[#006b75]">
@@ -400,28 +419,23 @@ export function Catalog({ initial }: { initial: PropertyDTO[] }) {
                 p={p}
                 onOpen={() => setSelected(p)}
               />
-              {index === Math.min(2, items.length - 1) && (
-                <div className="col-span-full rounded-2xl border border-orange-100 bg-orange-50/70 px-5 py-4 sm:flex sm:items-center sm:justify-between sm:gap-5">
-                  <div>
-                    <p className="font-extrabold text-[#0a3f44]">
-                      Vous êtes propriétaire à Dakar ?
-                    </p>
-                    <p className="mt-1 text-[13px] leading-relaxed text-slate-600">
-                      Proposez votre logement à PAVA. Les informations et photos seront examinées avant publication.
-                    </p>
-                  </div>
-                  <a
-                    href="#gestion"
-                    className="mt-3 inline-flex shrink-0 items-center justify-center rounded-xl bg-[#0a3f44] px-5 py-3 text-[14px] font-extrabold text-white transition hover:bg-[#006b75] sm:mt-0"
-                  >
-                    Proposer mon logement
-                  </a>
-                </div>
-              )}
+
             </div>
           ))
         )}
       </div>
+
+      {count > pageSize && (
+        <nav aria-label="Pagination des logements" className="mt-10 flex flex-wrap items-center justify-center gap-2">
+          <button type="button" disabled={page === 1 || loading} onClick={() => setPage((current) => Math.max(1, current - 1))} className="inline-flex items-center gap-1 rounded-xl border bg-white px-4 py-2.5 text-sm font-bold text-slate-700 disabled:opacity-40">
+            <ChevronLeft size={16} /> Précédent
+          </button>
+          <span className="px-3 text-sm font-semibold text-slate-600">Page {page} sur {totalPages}</span>
+          <button type="button" disabled={page >= totalPages || loading} onClick={() => setPage((current) => Math.min(totalPages, current + 1))} className="inline-flex items-center gap-1 rounded-xl border bg-white px-4 py-2.5 text-sm font-bold text-slate-700 disabled:opacity-40">
+            Suivant <ChevronRight size={16} />
+          </button>
+        </nav>
+      )}
 
       {selected && (
         <PropertyModal
