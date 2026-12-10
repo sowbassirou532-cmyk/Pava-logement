@@ -1,7 +1,7 @@
 "use client";
 
-import { CONTACT } from "@/lib/site";
-import { BadgeCheck, ShieldCheck } from "lucide-react";
+import { WHATSAPP_LINK } from "@/lib/site";
+import { BadgeCheck, ShieldCheck, Search, MessageCircle } from "lucide-react";
 
 export function Hero() {
   return (
@@ -46,6 +46,25 @@ export function Hero() {
               <ShieldCheck size={15} className="text-emerald-300" />
               Court et long séjour
             </span>
+          </div>
+
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a
+              href="#logements"
+              className="inline-flex items-center gap-2 rounded-2xl bg-[#E2681B] px-7 py-3.5 text-[14px] font-extrabold text-white shadow-lg transition hover:bg-[#c95713]"
+            >
+              <Search size={18} />
+              Voir les logements
+            </a>
+            <a
+              href={WHATSAPP_LINK("Bonjour, je souhaite des informations sur un logement à Dakar.")}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-2xl border border-white/25 bg-white/10 px-7 py-3.5 text-[14px] font-extrabold text-white transition hover:bg-white/20"
+            >
+              <MessageCircle size={18} />
+              Contacter PAVA
+            </a>
           </div>
         </div>
       </div>
