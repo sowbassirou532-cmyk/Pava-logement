@@ -169,32 +169,6 @@ export function Catalog({ initial }: { initial: PropertyDTO[] }) {
       id="logements"
       className="mx-auto max-w-7xl px-4 sm:px-6 py-14 scroll-mt-24"
     >
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <p className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 border border-teal-100 px-3.5 py-1.5 text-[13px] font-bold text-[#006b75]">
-            <Sparkles size={15} />
-            Annonces examinées avant publication
-          </p>
-
-          <h2 className="mt-3 text-[clamp(1.7rem,3.5vw,2.6rem)] font-extrabold tracking-tight text-[#0a3f44] leading-tight">
-            Logements proposés à Dakar
-          </h2>
-
-          <p className="mt-2 max-w-2xl text-[15px] text-slate-600 leading-relaxed">
-            Consultez les logements proposés pour un court ou un long séjour.
-            Les informations affichées correspondent aux éléments transmis et
-            examinés avant publication.
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2 text-[14px] font-semibold text-slate-600">
-          <span className="rounded-full bg-white border px-4 py-2 shadow-sm">
-            {count} logement{count > 1 ? "s" : ""} trouvé
-            {count > 1 ? "s" : ""}
-          </span>
-        </div>
-      </div>
-
       {/* Filtres */}
       <div className="mt-7 rounded-3xl bg-white border shadow-[0_18px_50px_rgba(6,46,50,0.08)] p-4 sm:p-5">
         <div className="grid gap-3 md:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
@@ -361,6 +335,32 @@ export function Catalog({ initial }: { initial: PropertyDTO[] }) {
         </div>
       </div>
 
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <p className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 border border-teal-100 px-3.5 py-1.5 text-[13px] font-bold text-[#006b75]">
+            <Sparkles size={15} />
+            Annonces examinées avant publication
+          </p>
+
+          <h2 className="mt-3 text-[clamp(1.7rem,3.5vw,2.6rem)] font-extrabold tracking-tight text-[#0a3f44] leading-tight">
+            Logements proposés à Dakar
+          </h2>
+
+          <p className="mt-2 max-w-2xl text-[15px] text-slate-600 leading-relaxed">
+            Consultez les logements proposés pour un court ou un long séjour.
+            Les informations affichées correspondent aux éléments transmis et
+            examinés avant publication.
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2 text-[14px] font-semibold text-slate-600">
+          <span className="rounded-full bg-white border px-4 py-2 shadow-sm">
+            {count} logement{count > 1 ? "s" : ""} trouvé
+            {count > 1 ? "s" : ""}
+          </span>
+        </div>
+      </div>
+
       {/* Grille */}
       <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {loading && items.length === 0 ? (
@@ -394,12 +394,31 @@ export function Catalog({ initial }: { initial: PropertyDTO[] }) {
             </a>
           </div>
         ) : (
-          items.map((p) => (
-            <PropertyCard
-              key={p.id}
-              p={p}
-              onOpen={() => setSelected(p)}
-            />
+          items.map((p, index) => (
+            <div key={p.id} className="contents">
+              <PropertyCard
+                p={p}
+                onOpen={() => setSelected(p)}
+              />
+              {index === 2 && (
+                <div className="col-span-full rounded-2xl border border-orange-100 bg-orange-50/70 px-5 py-4 sm:flex sm:items-center sm:justify-between sm:gap-5">
+                  <div>
+                    <p className="font-extrabold text-[#0a3f44]">
+                      Vous êtes propriétaire à Dakar ?
+                    </p>
+                    <p className="mt-1 text-[13px] leading-relaxed text-slate-600">
+                      Proposez votre logement à PAVA. Les informations et photos seront examinées avant publication.
+                    </p>
+                  </div>
+                  <a
+                    href="#gestion"
+                    className="mt-3 inline-flex shrink-0 items-center justify-center rounded-xl bg-[#0a3f44] px-5 py-3 text-[14px] font-extrabold text-white transition hover:bg-[#006b75] sm:mt-0"
+                  >
+                    Proposer mon logement
+                  </a>
+                </div>
+              )}
+            </div>
           ))
         )}
       </div>
