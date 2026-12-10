@@ -497,6 +497,13 @@ export function GestionLocative() {
                   Vos coordonnées
                 </p>
 
+                <label className="mt-3 block text-[13px] font-bold text-teal-50/70">Mode de service
+                  <select value={form.serviceMode} onChange={(e) => updateForm("serviceMode", e.target.value)} className="mt-1.5 w-full rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-[14px] outline-none [&>option]:text-slate-900">
+                    <option value="publication">Publication simple — contact direct du propriétaire</option>
+                    <option value="accompagnement">Être accompagné par PAVA — contact via PAVA</option>
+                  </select>
+                </label>
+                <p className="mt-1 text-[12px] text-teal-50/60">{form.serviceMode === "publication" ? "Le numéro WhatsApp indiqué ci-dessous sera utilisé sur la fiche publique après validation." : "Les visiteurs contacteront PAVA. Votre numéro reste uniquement dans le dossier de vérification."}</p>
                 <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <input
                     required
