@@ -99,9 +99,8 @@ export function Hero() {
             </div>
 
             <div className="mt-7 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={applyCatalogFilters}
+              <a
+                href="#catalog"
                 className="inline-flex items-center gap-2 rounded-2xl bg-[#E2681B] px-7 py-3.5 font-extrabold text-white shadow-[0_14px_35px_rgba(226,104,27,0.4)] transition hover:-translate-y-0.5 hover:bg-[#c85a15]"
               >
                 <Search size={18} />
