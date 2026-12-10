@@ -60,6 +60,7 @@ async function getPrivatePreviewUrl(imageUrl: string) {
 
 export default async function HomePage() {
   let rows: any[] = [];
+  let listingsError: string | null = null;
 
   try {
     rows = await db
@@ -70,7 +71,9 @@ export default async function HomePage() {
         sql`${properties.isFeatured} DESC, ${properties.rating} DESC`
       )
       .limit(30);
-  } catch {
+  } catch (error) {
+    console.error("Erreur chargement des logements depuis Neon :", error);
+    listingsError = "Impossible de charger les annonces depuis la base de données. Les logements ne sont pas supprimés ; le chargement a échoué. Vérifiez la migration SQL et les logs Vercel.";
     rows = [];
   }
 
@@ -109,7 +112,7 @@ export default async function HomePage() {
 
       <main>
         <Hero />
-        <Catalog initial={initial} />
+        <Catalog initial={initial} loadError={listingsError} />
         <StayModes />
         <GestionLocative />
         <Services />
