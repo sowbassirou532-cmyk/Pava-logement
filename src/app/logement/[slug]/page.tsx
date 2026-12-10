@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Navbar, TopBar, Footer, WhatsAppFloat } from "@/components/site-chrome";
 import { CONTACT, WHATSAPP_LINK, formatFCFA, TYPE_LABELS } from "@/lib/site";
-import { MapPin, BedDouble, Bath, Ruler, Users, Star, Check, ShieldCheck, ArrowLeft, MessageCircle } from "lucide-react";
+import { MapPin, BedDouble, Bath, Ruler, Users, Check, ArrowLeft, MessageCircle } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
