@@ -53,7 +53,7 @@ function propertyPriceText(p: PropertyDTO) {
   return "Tarif à confirmer";
 }
 
-export function Catalog({ initial, loadError }: { initial: PropertyDTO[]; loadError?: string | null }) {
+export function Catalog({ initial }: { initial: PropertyDTO[] }) {
   const [items, setItems] = useState<PropertyDTO[]>(initial);
   const [type, setType] = useState("all");
   const [quartier, setQuartier] = useState("all");
