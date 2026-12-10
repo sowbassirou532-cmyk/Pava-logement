@@ -10,6 +10,7 @@ export async function POST(req: Request) {
       fullName,
       phone,
       email,
+      serviceMode,
       propertyType,
       neighborhood,
       address,
@@ -60,6 +61,7 @@ export async function POST(req: Request) {
         fullName: String(fullName).trim(),
         phone: String(phone).trim(),
         email: email ? String(email).trim() : null,
+        serviceMode: serviceMode === "publication" ? "publication" : "accompagnement",
 
         propertyType: propertyType
           ? String(propertyType)
