@@ -389,11 +389,6 @@ export function Catalog({ initial }: { initial: PropertyDTO[] }) {
               className="h-[420px] animate-pulse rounded-3xl bg-white border"
             />
           ))
-        ) : items.length === 0 && loadError ? (
-          <div className="col-span-full rounded-3xl border border-amber-200 bg-amber-50 p-8 text-center text-amber-950">
-            <p className="font-extrabold">Les annonces ne se chargent pas</p>
-            <p className="mt-2 text-sm">{loadError}</p>
-          </div>
         ) : items.length === 0 ? (
           <div className="col-span-full rounded-3xl bg-white border p-12 text-center">
             <p className="text-lg font-extrabold text-slate-800">
