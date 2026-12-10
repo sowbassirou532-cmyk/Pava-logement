@@ -1,12 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import { CONTACT, WHATSAPP_LINK, QUARTIERS } from "@/lib/site";
+import { CONTACT, WHATSAPP_LINK } from "@/lib/site";
 import {
-  MapPin,
-  CalendarDays,
-  Users,
   Search,
+  Building2,
   ShieldCheck,
   Phone,
   BadgeCheck,
@@ -35,150 +32,6 @@ function setNativeSelectValue(
 }
 
 export function Hero() {
-  const [quartier, setQuartier] = useState("Almadies");
-  const [stay, setStay] = useState<"court" | "long">("court");
-  const [budget, setBudget] = useState("50000");
-
-  const budgetOptions =
-    stay === "court"
-      ? [
-          {
-            value: "10000",
-            label: "10 000 FCFA / nuit",
-          },
-          {
-            value: "15000",
-            label: "15 000 FCFA / nuit",
-          },
-          {
-            value: "20000",
-            label: "20 000 FCFA / nuit",
-          },
-          {
-            value: "30000",
-            label: "30 000 FCFA / nuit",
-          },
-          {
-            value: "50000",
-            label: "50 000 FCFA / nuit",
-          },
-        ]
-      : [
-          {
-            value: "100000",
-            label: "100 000 FCFA / mois",
-          },
-          {
-            value: "150000",
-            label: "150 000 FCFA / mois",
-          },
-          {
-            value: "200000",
-            label: "200 000 FCFA / mois",
-          },
-          {
-            value: "250000",
-            label: "250 000 FCFA / mois",
-          },
-          {
-            value: "350000",
-            label: "350 000 FCFA / mois",
-          },
-          {
-            value: "500000",
-            label: "500 000 FCFA / mois",
-          },
-        ];
-
-  const applyCatalogFilters = () => {
-    const catalog = document.getElementById("logements");
-
-    if (!catalog) {
-      return;
-    }
-
-    const selects =
-      catalog.querySelectorAll<HTMLSelectElement>(
-        "select"
-      );
-
-    /*
-     * Ordre des sélecteurs du catalogue :
-     * 0 = type
-     * 1 = quartier
-     * 2 = séjour
-     * 3 = budget
-     */
-    const typeSelect = selects[0];
-    const quartierSelect = selects[1];
-    const staySelect = selects[2];
-    const budgetSelect = selects[3];
-
-    if (typeSelect) {
-      setNativeSelectValue(typeSelect, "all");
-    }
-
-    if (quartierSelect) {
-      setNativeSelectValue(
-        quartierSelect,
-        quartier
-      );
-    }
-
-    if (staySelect) {
-      setNativeSelectValue(staySelect, stay);
-    }
-
-    catalog.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
-
-    /*
-     * Le changement de séjour modifie les options
-     * de budget dans le catalogue. On attend donc
-     * un court instant avant d'appliquer le budget.
-     */
-    window.setTimeout(() => {
-      const updatedSelects =
-        catalog.querySelectorAll<HTMLSelectElement>(
-          "select"
-        );
-
-      const updatedBudgetSelect =
-        updatedSelects[3];
-
-      if (updatedBudgetSelect) {
-        setNativeSelectValue(
-          updatedBudgetSelect,
-          budget
-        );
-      }
-    }, 100);
-  };
-
-  const handleStayChange = (
-    value: "court" | "long"
-  ) => {
-    setStay(value);
-
-    if (value === "court") {
-      setBudget("50000");
-    } else {
-      setBudget("250000");
-    }
-  };
-
-  const whatsappMessage = `Bonjour PAVA LOGEMENT, je cherche un logement à Dakar, dans le quartier ${quartier}, pour un ${
-    stay === "court"
-      ? "court séjour"
-      : "long séjour"
-  }, avec un budget maximum de ${Number(
-    budget
-  ).toLocaleString("fr-FR")} FCFA / ${
-    stay === "court" ? "nuit" : "mois"
-  }.`;
-
   return (
     <section
       id="accueil"
@@ -301,133 +154,53 @@ export function Hero() {
           </div>
 
           <div
-            className="animate-fade-up rounded-[26px] bg-white p-6 shadow-[0_30px_80px_rgba(0,0,0,0.35)] sm:p-7"
+            className="animate-fade-up relative overflow-hidden rounded-[26px] bg-white p-7 shadow-[0_30px_80px_rgba(0,0,0,0.35)] sm:p-8"
             style={{ animationDelay: "0.15s" }}
           >
-            <div className="flex items-center justify-between gap-3">
-              <h3 className="text-[18px] font-extrabold tracking-tight text-slate-900">
-                Rechercher un logement
-              </h3>
-
-              <span className="rounded-full border border-emerald-100 bg-emerald-50 px-2.5 py-1 text-[12px] font-bold text-emerald-700">
-                Dakar
-              </span>
+            <div className="absolute -right-8 -top-8 text-[#006b75]/10">
+              <Building2 size={150} />
             </div>
 
-            <div className="mt-4 space-y-3">
-              <label className="block">
-                <span className="flex items-center gap-1.5 text-[13px] font-bold text-slate-600">
-                  <MapPin
-                    size={14}
-                    className="text-[#006b75]"
-                  />
-                  Quartier
-                </span>
+            <span className="inline-flex items-center gap-2 rounded-full border border-orange-100 bg-orange-50 px-3 py-1.5 text-[12px] font-bold text-[#b34a0e]">
+              Propriétaires · Dakar
+            </span>
 
-                <select
-                  value={quartier}
-                  onChange={(e) =>
-                    setQuartier(e.target.value)
-                  }
-                  className="mt-1.5 w-full rounded-xl border bg-slate-50 px-4 py-3 text-[14px] font-semibold outline-none focus:border-[#006b75] focus:bg-white"
-                >
-                  {QUARTIERS.map((q) => (
-                    <option
-                      key={q}
-                      value={q}
-                    >
-                      {q}
-                    </option>
-                  ))}
-                </select>
-              </label>
+            <h3 className="relative mt-5 text-[25px] font-extrabold leading-tight tracking-tight text-[#0a3f44]">
+              Votre logement peut trouver son prochain locataire avec PAVA.
+            </h3>
 
-              <div className="grid grid-cols-2 gap-3">
-                <label className="block">
-                  <span className="flex items-center gap-1.5 text-[13px] font-bold text-slate-600">
-                    <CalendarDays
-                      size={14}
-                      className="text-[#006b75]"
-                    />
-                    Durée
-                  </span>
+            <p className="relative mt-3 text-[15px] leading-relaxed text-slate-600">
+              Vous avez une chambre, un studio, un appartement ou une villa à proposer ?
+              Présentez-nous votre bien. Nous examinons les informations et les photos
+              avant toute publication sur la plateforme.
+            </p>
 
-                  <select
-                    value={stay}
-                    onChange={(e) =>
-                      handleStayChange(
-                        e.target.value as
-                          | "court"
-                          | "long"
-                      )
-                    }
-                    className="mt-1.5 w-full rounded-xl border bg-slate-50 px-4 py-3 text-[14px] font-semibold outline-none focus:border-[#006b75]"
-                  >
-                    <option value="court">
-                      Court séjour
-                    </option>
+            <ul className="relative mt-5 space-y-2.5 text-[14px] font-semibold text-slate-700">
+              <li className="flex items-start gap-2">
+                <ShieldCheck size={17} className="mt-0.5 shrink-0 text-[#006b75]" />
+                Vérification avant publication
+              </li>
+              <li className="flex items-start gap-2">
+                <ShieldCheck size={17} className="mt-0.5 shrink-0 text-[#006b75]" />
+                Court ou long séjour
+              </li>
+              <li className="flex items-start gap-2">
+                <ShieldCheck size={17} className="mt-0.5 shrink-0 text-[#006b75]" />
+                Demande simple, sans engagement
+              </li>
+            </ul>
 
-                    <option value="long">
-                      Long séjour
-                    </option>
-                  </select>
-                </label>
+            <a
+              href="#gestion"
+              className="relative mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0a3f44] px-5 py-3.5 font-extrabold text-white transition hover:bg-[#006b75]"
+            >
+              Proposer mon logement
+              <Building2 size={18} />
+            </a>
 
-                <label className="block">
-                  <span className="flex items-center gap-1.5 text-[13px] font-bold text-slate-600">
-                    <Users
-                      size={14}
-                      className="text-[#006b75]"
-                    />
-                    Budget max
-                  </span>
-
-                  <select
-                    value={budget}
-                    onChange={(e) =>
-                      setBudget(e.target.value)
-                    }
-                    className="mt-1.5 w-full rounded-xl border bg-slate-50 px-4 py-3 text-[14px] font-semibold outline-none focus:border-[#006b75]"
-                  >
-                    {budgetOptions.map(
-                      (option) => (
-                        <option
-                          key={option.value}
-                          value={option.value}
-                        >
-                          {option.label}
-                        </option>
-                      )
-                    )}
-                  </select>
-                </label>
-              </div>
-
-              <button
-                type="button"
-                onClick={applyCatalogFilters}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0a3f44] py-3.5 font-extrabold text-white transition hover:bg-[#006b75]"
-              >
-                <Search size={18} />
-                Voir les logements
-              </button>
-
-              <a
-                href={WHATSAPP_LINK(
-                  whatsappMessage
-                )}
-                target="_blank"
-                rel="noreferrer"
-                className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#25D366]/30 bg-[#25D366]/10 py-3 font-extrabold text-[#128C4B] transition hover:bg-[#25D366] hover:text-white"
-              >
-                Demander sur WhatsApp
-              </a>
-
-              <p className="text-center text-[12px] text-slate-400">
-                Les critères choisis sont appliqués au
-                catalogue.
-              </p>
-            </div>
+            <p className="relative mt-3 text-center text-[12px] text-slate-400">
+              PAVA vous contacte après examen de votre demande.
+            </p>
           </div>
         </div>
 
