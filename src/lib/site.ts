@@ -79,6 +79,8 @@ export type PropertyDTO = {
   images: string[];
   isAvailable: boolean | null;
   isFeatured: boolean | null;
+  serviceMode: string | null;
+  ownerWhatsapp: string | null;
   rating: number | null;
   reviewsCount: number | null;
 };
