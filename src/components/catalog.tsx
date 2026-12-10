@@ -841,6 +841,10 @@ export function PropertyModal({
       : `Bonjour PAVA LOGEMENT, je suis intéressé par le logement ${p.title} à ${p.neighborhood}. Nom : ${form.fullName || "..."}. Arrivée : ${form.checkIn || "..."}. Départ : ${form.checkOut || "..."}. ${form.guests} voyageur(s). Pouvez-vous me confirmer les informations et la disponibilité ?`;
 
   const showTabs = hasCourtPrice || hasLongPrice;
+  const listingUrl = `https://pavalogementsn.com/logement/${p.slug}`;
+  const contactWhatsApp = p.serviceMode === "publication" && p.ownerWhatsapp
+    ? `https://wa.me/${p.ownerWhatsapp.replace(/\\D/g, "")}?text=${encodeURIComponent(`Bonjour, je vous contacte au sujet de votre annonce PAVA LOGEMENT : ${p.title} à ${p.neighborhood}. ${listingUrl}`)}`
+    : WHATSAPP_LINK(`${waMsg} ${listingUrl}`);
 
   return (
     <div className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center sm:p-6">
@@ -1248,7 +1252,7 @@ export function PropertyModal({
                   </button>
 
                   <a
-                    href={WHATSAPP_LINK(waMsg)}
+                    href={contactWhatsApp}
                     target="_blank"
                     rel="noreferrer"
                     className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 font-extrabold text-white hover:brightness-95"
