@@ -84,8 +84,8 @@ function Logo() {
       className="flex items-center gap-2"
       aria-label="Pava Logement - Accueil"
     >
-      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-700 text-white">
-        <Home size={24} />
+      <span className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl bg-white">
+        <img src="/icon.jpg" alt="Logo Pava Logement" className="h-full w-full object-contain" />
       </span>
       <span className="flex flex-col leading-tight">
         <span className="text-xl font-extrabold tracking-tight text-slate-900">
