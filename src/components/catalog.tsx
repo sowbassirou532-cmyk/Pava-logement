@@ -700,6 +700,27 @@ function Gallery({
   );
 }
 
+function cleanOwnerDescription(raw?: string | null) {
+  if (!raw) return "";
+  const text = raw.trim();
+  // Older owner submissions sometimes stored the whole form email in the description field.
+  const descriptionMarker = text.match(/(?:^|\\n)\\s*Description\\s*:\\s*/i);
+  if (descriptionMarker && descriptionMarker.index !== undefined) {
+    return text.slice(descriptionMarker.index + descriptionMarker[0].length).trim()
+      .replace(/^["'“”]+|["'“”]+$/g, "")
+      .replace(/\\n{3,}/g, "\\n\\n")
+      .trim();
+  }
+  // Strip an accidental admin/form header only when it is clearly not property copy.
+  if (/DEMANDE AJOUT DE LOGEMENT|Type de séjour\\s*:|Nombre de photos envoyées\\s*:/i.test(text)) {
+    return "";
+  }
+  return text
+    .replace(/^\\s*[—–-]+\\s*/gm, "")
+    .replace(/^\\s*[“”"'«»]+|[“”"'«»]+\\s*$/gm, "")
+    .trim();
+}
+
 export function PropertyModal({
   p,
   onClose,
@@ -952,7 +973,7 @@ export function PropertyModal({
               ))}
             </div>
 
-            {p.description ? (
+            {cleanOwnerDescription(p.description) ? (
               <p className="mt-5 text-[15px] leading-relaxed text-slate-700">
                 {p.description}
               </p>
