@@ -5,7 +5,23 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Navbar, TopBar, Footer, WhatsAppFloat } from "@/components/site-chrome";
 import { CONTACT, WHATSAPP_LINK, formatFCFA, TYPE_LABELS } from "@/lib/site";
-import { MapPin, BedDouble, Bath, Ruler, Users, Check, ArrowLeft, MessageCircle } from "lucide-react";
+import { MapPin, BedDouble, Bath, Ruler, Users, Check, ArrowLeft, MessageCircle, Video } from "lucide-react";
+import { issueSignedToken, presignUrl } from "@vercel/blob";
+
+async function getPrivateMediaUrl(url: string | null) {
+  if (!url) return null;
+  try {
+    const sourceUrl = new URL(url);
+    if (!sourceUrl.hostname.includes(".blob.vercel-storage.com")) return url;
+    const pathname = decodeURIComponent(sourceUrl.pathname).replace(/^\\/+/, "");
+    const validUntil = Date.now() + 24 * 60 * 60 * 1000;
+    const token = await issueSignedToken({ pathname, operations: ["get"], validUntil });
+    const result = await presignUrl(token, { pathname, operation: "get", access: "private", validUntil });
+    return result.presignedUrl;
+  } catch {
+    return null;
+  }
+}
 
 export const dynamic = "force-dynamic";
 
@@ -28,6 +44,7 @@ export default async function DetailPage({ params }: { params: Promise<{ slug: s
   const [p] = await db.select().from(properties).where(eq(properties.slug, slug)).limit(1);
   if (!p) notFound();
   const images = (p.images as string[]) || [];
+  const videoUrl = await getPrivateMediaUrl(p.video || null);
   const amenities = (p.amenities as string[]) || [];
 
   return (
@@ -52,6 +69,14 @@ export default async function DetailPage({ params }: { params: Promise<{ slug: s
               ))}
             </div>
           </div>
+          {videoUrl ? (
+            <section className="border-t bg-slate-950 p-4 sm:p-6">
+              <div className="mx-auto max-w-4xl">
+                <p className="mb-3 flex items-center gap-2 font-extrabold text-white"><Video size={18} /> Visite vidéo du logement</p>
+                <video src={videoUrl} controls preload="metadata" playsInline className="max-h-[560px] w-full rounded-2xl bg-black" />
+              </div>
+            </section>
+          ) : null}
           <div className="grid lg:grid-cols-[1.5fr_1fr] gap-8 p-6 sm:p-10">
             <div>
               <h1 className="text-[clamp(1.5rem,3vw,2.2rem)] font-extrabold tracking-tight text-slate-900 leading-tight">{p.title}</h1>
