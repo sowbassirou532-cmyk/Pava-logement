@@ -46,7 +46,7 @@ export function HomeCarousel({ properties }: { properties: PropertyDTO[] }) {
                   <a href="#logements" className="inline-flex items-center gap-2 rounded-xl bg-[#E2681B] px-6 py-3.5 text-sm font-extrabold text-white shadow-lg transition hover:bg-[#c95713]">
                     <Search size={17} /> Découvrir les logements
                   </a>
-                  <a href="#gestion" className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-extrabold text-white backdrop-blur transition hover:bg-white/20">
+                  <a href="#formulaire-proprietaire" className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-extrabold text-white backdrop-blur transition hover:bg-white/20">
                     Vous êtes propriétaire ?
                   </a>
                 </div>
