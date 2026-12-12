@@ -351,7 +351,7 @@ export function Catalog({ initial }: { initial: PropertyDTO[] }) {
           <p className="text-[14px] font-extrabold text-[#0a3f44]">Vous êtes propriétaire à Dakar ?</p>
           <p className="text-[12px] text-slate-600">Confiez votre logement à PAVA. Les informations seront examinées avant publication.</p>
         </div>
-        <a href="#gestion" className="inline-flex shrink-0 items-center justify-center rounded-xl bg-[#0a3f44] px-4 py-2.5 text-[13px] font-extrabold text-white transition hover:bg-[#006b75]">Proposer mon logement</a>
+        <a href="#formulaire-proprietaire" className="inline-flex shrink-0 items-center justify-center rounded-xl bg-[#0a3f44] px-4 py-2.5 text-[13px] font-extrabold text-white transition hover:bg-[#006b75]">Proposer mon logement</a>
       </div>
 
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
