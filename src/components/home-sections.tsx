@@ -476,7 +476,7 @@ export function GestionLocative() {
           </div>
         </div>
 
-        <div className="rounded-3xl bg-[#062e32] p-7 text-white shadow-2xl sm:p-8 lg:sticky lg:top-24">
+        <div id="formulaire-proprietaire" className="scroll-mt-24 rounded-3xl bg-[#062e32] p-7 text-white shadow-2xl sm:p-8 lg:sticky lg:top-24">
           <h3 className="text-[21px] font-extrabold tracking-tight">
             Ajouter mon logement
           </h3>
