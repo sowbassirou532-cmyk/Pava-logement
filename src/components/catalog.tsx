@@ -655,65 +655,48 @@ function Gallery({
   title: string;
 }) {
   const [idx, setIdx] = useState(0);
+  const [lightbox, setLightbox] = useState(false);
 
   if (!images || images.length === 0) {
     return (
-      <div className="h-[320px] grid place-items-center bg-slate-100 font-bold text-slate-400">
+      <div className="grid h-[260px] sm:h-[390px] place-items-center bg-slate-100 font-bold text-slate-400">
         Photos à venir
       </div>
     );
   }
 
+  const change = (step: number) => setIdx((current) => (current + step + images.length) % images.length);
+
   return (
-    <div className="relative h-[300px] sm:h-[360px] bg-slate-100 overflow-hidden">
-      <img
-        src={images[idx]}
-        alt={title}
-        className="h-full w-full object-contain"
-      />
-
-      {images.length > 1 && (
-        <>
-          <button
-            onClick={() =>
-              setIdx(
-                (idx - 1 + images.length) %
-                  images.length
-              )
-            }
-            className="absolute left-3 top-1/2 -translate-y-1/2 grid h-10 w-10 place-items-center rounded-full bg-white/90 hover:bg-white shadow"
-            aria-label="Photo précédente"
-          >
-            <ChevronLeft size={20} />
-          </button>
-
-          <button
-            onClick={() =>
-              setIdx((idx + 1) % images.length)
-            }
-            className="absolute right-3 top-1/2 -translate-y-1/2 grid h-10 w-10 place-items-center rounded-full bg-white/90 hover:bg-white shadow"
-            aria-label="Photo suivante"
-          >
-            <ChevronRight size={20} />
-          </button>
-
-          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
-            {images.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setIdx(i)}
-                aria-label={`Afficher la photo ${i + 1}`}
-                className={`h-2 rounded-full transition-all ${
-                  i === idx
-                    ? "w-7 bg-white"
-                    : "w-2 bg-white/50"
-                }`}
-              />
-            ))}
-          </div>
-        </>
-      )}
-    </div>
+    <>
+      <div className="grid grid-cols-1 gap-2 bg-white p-2 sm:p-3 md:grid-cols-[1.55fr_1fr]">
+        <button type="button" onClick={() => setLightbox(true)} className="group relative h-[260px] overflow-hidden rounded-2xl bg-slate-100 sm:h-[390px] md:h-[440px]" aria-label="Agrandir la photo principale">
+          <img src={images[idx]} alt={title} className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.025]" />
+          <span className="absolute bottom-3 left-3 rounded-full bg-black/60 px-3 py-1.5 text-xs font-bold text-white">{idx + 1} / {images.length} photos · Agrandir</span>
+        </button>
+        <div className="grid grid-cols-2 gap-2">
+          {[1, 2, 3, 4].map((offset) => {
+            const imageIndex = (idx + offset) % images.length;
+            const exists = offset < images.length;
+            return (
+              <button key={offset} type="button" disabled={!exists} onClick={() => exists && setIdx(imageIndex)} className="group relative h-[126px] overflow-hidden rounded-2xl bg-slate-100 disabled:cursor-default sm:h-[190px] md:h-[216px]">
+                {exists ? <img src={images[imageIndex]} alt={`${title} photo ${imageIndex + 1}`} className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]" loading="lazy" /> : <span className="flex h-full items-center justify-center text-slate-300">Photo à venir</span>}
+                {offset === 4 && images.length > 5 ? <span className="absolute inset-0 flex items-center justify-center bg-black/55 font-extrabold text-white">+{images.length - 5} photos</span> : null}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+      {lightbox ? (
+        <div role="dialog" aria-modal="true" aria-label="Galerie photos" className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4">
+          <button type="button" onClick={() => setLightbox(false)} aria-label="Fermer la galerie" className="absolute right-4 top-4 rounded-full bg-white/15 p-3 text-white"><X size={22} /></button>
+          {images.length > 1 ? <button type="button" onClick={() => change(-1)} aria-label="Photo précédente" className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/15 p-3 text-white"><ChevronLeft size={24} /></button> : null}
+          <img src={images[idx]} alt={title} className="max-h-[85vh] max-w-full rounded-xl object-contain" />
+          {images.length > 1 ? <button type="button" onClick={() => change(1)} aria-label="Photo suivante" className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/15 p-3 text-white"><ChevronRight size={24} /></button> : null}
+          <p className="absolute bottom-4 text-sm font-semibold text-white/80">{idx + 1} / {images.length}</p>
+        </div>
+      ) : null}
+    </>
   );
 }
 
@@ -853,7 +836,7 @@ export function PropertyModal({
         onClick={onClose}
       />
 
-      <div className="relative w-full max-w-4xl max-h-[94vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl animate-fade-up">
+      <div className="relative w-full max-w-6xl max-h-[96vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl animate-fade-up">
         <button
           onClick={onClose}
           className="absolute right-4 top-4 z-10 grid h-10 w-10 place-items-center rounded-full bg-white shadow-lg hover:bg-slate-100"
@@ -867,7 +850,7 @@ export function PropertyModal({
           title={p.title}
         />
 
-        <div className="grid md:grid-cols-[1.5fr_1fr] gap-0">
+        <div className="grid lg:grid-cols-[1.6fr_1fr] gap-0">
           <div className="p-6 sm:p-8">
             <div className="flex flex-wrap items-center gap-2 text-[12px] font-extrabold">
               <span className="rounded-full bg-teal-50 border border-teal-100 px-3 py-1 text-[#006b75] uppercase tracking-wider">
@@ -1021,7 +1004,7 @@ export function PropertyModal({
             </div>
           </div>
 
-          <div className="border-t md:border-t-0 md:border-l bg-slate-50/70 p-6 sm:p-7">
+          <div className="border-t lg:border-t-0 lg:border-l bg-slate-50/70 p-5 sm:p-7">
             <div className="rounded-2xl bg-white border p-4 shadow-sm">
               {showTabs && (
                 <div
