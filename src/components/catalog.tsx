@@ -659,33 +659,32 @@ function Gallery({
 
   if (!images || images.length === 0) {
     return (
-      <div className="grid h-[260px] sm:h-[390px] place-items-center bg-slate-100 font-bold text-slate-400">
-        Photos à venir
+      <div className="grid h-[260px] sm:h-[390px] place-items-center bg-slate-50 text-center text-slate-500">
+        <div><Images size={30} className="mx-auto mb-3 text-slate-300" /><p className="font-semibold">Aucune photo disponible pour le moment</p></div>
       </div>
     );
   }
 
   const change = (step: number) => setIdx((current) => (current + step + images.length) % images.length);
+  const sideImages = images.filter((_, imageIndex) => imageIndex !== idx).slice(0, 4);
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-2 bg-white p-2 sm:p-3 md:grid-cols-[1.55fr_1fr]">
-        <button type="button" onClick={() => setLightbox(true)} className="group relative h-[260px] overflow-hidden rounded-2xl bg-slate-100 sm:h-[390px] md:h-[440px]" aria-label="Agrandir la photo principale">
+      <div className={`grid grid-cols-1 gap-2 bg-white p-2 sm:p-3 md:grid-cols-[1.55fr_1fr]`}>
+        <button type="button" onClick={() => setLightbox(true)} className={`group relative overflow-hidden rounded-2xl bg-slate-100 ${images.length === 1 ? "h-[300px] sm:h-[440px] md:h-[560px]" : "h-[260px] sm:h-[390px] md:h-[440px]"}`} aria-label="Agrandir la photo principale">
           <img src={images[idx]} alt={title} className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.025]" />
-          <span className="absolute bottom-3 left-3 rounded-full bg-black/60 px-3 py-1.5 text-xs font-bold text-white">{idx + 1} / {images.length} photos · Agrandir</span>
+          {images.length > 1 ? <span className="absolute bottom-3 left-3 rounded-full bg-black/60 px-3 py-1.5 text-xs font-bold text-white">{idx + 1} / {images.length} photos · Agrandir</span> : null}
         </button>
-        <div className="grid grid-cols-2 gap-2">
-          {[1, 2, 3, 4].map((offset) => {
-            const imageIndex = (idx + offset) % images.length;
-            const exists = offset < images.length;
-            return (
-              <button key={offset} type="button" disabled={!exists} onClick={() => exists && setIdx(imageIndex)} className="group relative h-[126px] overflow-hidden rounded-2xl bg-slate-100 disabled:cursor-default sm:h-[190px] md:h-[216px]">
-                {exists ? <img src={images[imageIndex]} alt={`${title} photo ${imageIndex + 1}`} className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]" loading="lazy" /> : <span className="flex h-full items-center justify-center text-slate-300">Photo à venir</span>}
-                {offset === 4 && images.length > 5 ? <span className="absolute inset-0 flex items-center justify-center bg-black/55 font-extrabold text-white">+{images.length - 5} photos</span> : null}
+
+        {sideImages.length > 0 ? (
+          <div className={`grid gap-2 ${sideImages.length === 1 ? "grid-cols-1" : "grid-cols-2"}`}>
+            {sideImages.map((url, i) => (
+              <button key={url + i} type="button" onClick={() => setIdx(images.indexOf(url))} className={`group relative min-h-[150px] overflow-hidden rounded-2xl bg-slate-100 ${sideImages.length === 1 ? "h-[260px] sm:h-[390px] md:h-[440px]" : "h-[126px] sm:h-[190px] md:h-[216px]"}`}>
+                <img src={url} alt={`${title} photo ${images.indexOf(url) + 1}`} className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]" loading="lazy" />
               </button>
-            );
-          })}
-        </div>
+            ))}
+          </div>
+        ) : null}
       </div>
       {lightbox ? (
         <div role="dialog" aria-modal="true" aria-label="Galerie photos" className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4">
