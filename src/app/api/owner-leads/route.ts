@@ -24,6 +24,7 @@ export async function POST(req: Request) {
       availableFrom,
       message,
       images,
+      video,
     } = body;
 
     if (!fullName || !phone) {
@@ -99,6 +100,7 @@ export async function POST(req: Request) {
           : null,
 
         images: parsedImages,
+        video: typeof video === "string" && video.trim() ? video.trim() : null,
 
         status: "pending",
       })
