@@ -177,17 +177,12 @@ export function GestionLocative() {
       [key]: value,
     }));
   };
-
   const handleFiles = (files: FileList | null) => {
     if (!files) return;
 
     const incoming = Array.from(files);
 
-    const allowedTypes = [
-      "image/jpeg",
-      "image/png",
-      "image/webp",
-    ];
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp", "video/mp4", "video/webm"];
 
     const invalidType = incoming.find(
       (file) => !allowedTypes.includes(file.type)
@@ -195,23 +190,25 @@ export function GestionLocative() {
 
     if (invalidType) {
       alert(
-        "Format non accepté. Utilisez uniquement JPG, PNG ou WebP."
+        "Format non accepté. Choisissez JPG, PNG, WebP, MP4 ou WebM."
       );
       return;
     }
 
-    const tooLarge = incoming.find(
-      (file) => file.size > 8 * 1024 * 1024
-    );
+    const tooLarge = incoming.find((file) => file.size > (file.type.startsWith("video/") ? 50 : 8) * 1024 * 1024);
 
     if (tooLarge) {
       alert(
-        "Une photo dépasse 8 Mo. Choisissez des images plus légères."
+        "Une photo dépasse 8 Mo ou une vidéo dépasse 50 Mo. Choisissez un fichier plus léger."
       );
       return;
     }
 
     const availableSlots = 8 - selectedFiles.length;
+    const videoAlreadySelected = selectedFiles.some((item) => item.file.type.startsWith("video/"));
+    const incomingVideos = incoming.filter((file) => file.type.startsWith("video/"));
+    if (videoAlreadySelected && incomingVideos.length > 0) { alert("Une seule vidéo est autorisée par logement."); return; }
+    if (incomingVideos.length > 1) { alert("Sélectionnez une seule vidéo à la fois."); return; }
 
     if (availableSlots <= 0) {
       alert("Vous pouvez ajouter au maximum 8 photos.");
@@ -251,9 +248,10 @@ export function GestionLocative() {
 
     try {
       let imageUrls: string[] = [];
+      let videoUrl: string | null = null;
 
       if (selectedFiles.length > 0) {
-        imageUrls = await Promise.all(
+        const uploaded = await Promise.all(
           selectedFiles.map(async ({ file }) => {
             const safeName = file.name.replace(
               /[^a-zA-Z0-9._-]/g,
@@ -270,9 +268,11 @@ export function GestionLocative() {
               }
             );
 
-            return blob.url;
+            return { url: blob.url, isVideo: file.type.startsWith("video/") };
           })
         );
+        imageUrls = uploaded.filter((item) => !item.isVideo).map((item) => item.url);
+        videoUrl = uploaded.find((item) => item.isVideo)?.url || null;
       }
 
       const stayLabel =
@@ -331,6 +331,7 @@ export function GestionLocative() {
             availableFrom: form.availableFrom,
             message: details,
             images: imageUrls,
+            video: videoUrl,
           }),
         }
       );
@@ -357,8 +358,7 @@ export function GestionLocative() {
   const whatsappMessage =
     `Bonjour PAVA LOGEMENT, je souhaite proposer un logement.\n\n` +
     `Nom : ${form.fullName || "..."}\n` +
-    `Téléphone : ${form.phone || "..."}\n` +
-    `Type : ${form.propertyType || "..."}\n` +
+    `Téléphone : ${form.phone || "..."}\n` +    `Type : ${form.propertyType || "..."}\n` +
     `Quartier : ${form.neighborhood || "..."}\n` +
     `Séjour : ${
       form.stayType === "court"
@@ -433,7 +433,7 @@ export function GestionLocative() {
             {[
               {
                 icon: Camera,
-                title: "Photos du logement",
+                title: "Photos et vidéo du logement",
                 description:
                   "Ajoutez les photos que vous souhaitez faire examiner par PAVA.",
               },
@@ -537,8 +537,7 @@ export function GestionLocative() {
                   placeholder="E-mail (optionnel)"
                   value={form.email}
                   onChange={(e) =>
-                    updateForm(
-                      "email",
+                    updateForm(                      "email",
                       e.target.value
                     )
                   }
@@ -718,7 +717,6 @@ export function GestionLocative() {
                   <option value="long">
                     Long séjour
                   </option>
-
                   <option value="both">
                     Court + long séjour
                   </option>
@@ -834,16 +832,16 @@ export function GestionLocative() {
                   />
 
                   <span className="mt-2 text-[14px] font-extrabold">
-                    Ajouter des photos
+                    Ajouter des photos ou vidéos
                   </span>
 
                   <span className="mt-1 text-[12px] text-teal-50/60">
-                    JPG, PNG ou WebP · jusqu'à 8 photos · 8 Mo par photo
+                    JPG, PNG, WebP ou MP4/WebM · 8 médias max · 8 Mo/photo, 50 Mo/vidéo · 1 vidéo max
                   </span>
 
                   <input
                     type="file"
-                    accept="image/jpeg,image/png,image/webp"
+                    accept="image/jpeg,image/png,image/webp,video/mp4,video/webm"
                     multiple
                     className="hidden"
                     onChange={(e) =>
@@ -860,11 +858,11 @@ export function GestionLocative() {
                           key={item.preview}
                           className="relative aspect-square overflow-hidden rounded-xl border border-white/10 bg-white/5"
                         >
-                          <img
-                            src={item.preview}
-                            alt={`Photo ${index + 1}`}
-                            className="h-full w-full object-contain"
-                          />
+                          {item.file.type.startsWith("video/") ? (
+                            <video src={item.preview} className="h-full w-full object-contain" controls />
+                          ) : (
+                            <img src={item.preview} alt={`Photo ${index + 1}`} className="h-full w-full object-contain" />
+                          )}
 
                           <button
                             type="button"
@@ -885,8 +883,7 @@ export function GestionLocative() {
                 )}
 
                 <p className="mt-2 text-[12px] leading-relaxed text-teal-50/50">
-                  Les photos sont conservées dans un stockage
-                  privé et examinées par PAVA avant toute publication.
+                  Les photos et vidéos sont conservées dans un stockage privé et examinées par PAVA avant toute publication.
                 </p>
               </div>
 
@@ -896,9 +893,8 @@ export function GestionLocative() {
               >
                 {sending
                   ? selectedFiles.length > 0
-                    ? "Envoi des photos et de la demande…"
-                    : "Envoi de votre demande…"
-                  : "Envoyer mon logement à PAVA"}
+                    ? "Envoi des médias et de la demande…"
+                    : "Envoi de votre demande…"                  : "Envoyer mon logement à PAVA"}
               </button>
 
               <a
@@ -1077,8 +1073,7 @@ export function About() {
         <p className="mx-auto mt-3 max-w-3xl text-[16px] leading-relaxed text-slate-600">
           PAVA LOGEMENT est une plateforme pensée pour simplifier
           la recherche et la proposition de logements à Dakar,
-          avec des informations plus claires et un processus de
-          vérification avant publication.
+          avec des informations plus claires et un processus de          vérification avant publication.
         </p>
 
         <button
@@ -1257,8 +1252,7 @@ export function Faq() {
               open === index
                 ? "border-[#006b75]/30 shadow-lg"
                 : "shadow-sm"
-            }`}
-          >
+            }`}          >
             <button
               onClick={() =>
                 setOpen(
