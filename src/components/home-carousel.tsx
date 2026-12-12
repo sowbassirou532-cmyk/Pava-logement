@@ -54,7 +54,7 @@ export function HomeCarousel({ properties }: { properties: PropertyDTO[] }) {
             </div>
           </>
         ) : (
-          <div key={slide.property.slug} className="absolute inset-0 animate-fade-up">
+          <Link href={`/logement/${slide.property.slug}`} key={slide.property.slug} aria-label={`Voir le logement ${slide.property.title}`} className="absolute inset-0 animate-fade-up">
             <img src={slide.property.images[0]} alt={slide.property.title} className="absolute inset-0 h-full w-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-r from-[#062e32]/95 via-[#062e32]/70 to-[#062e32]/15" />
             <div className="relative mx-auto flex min-h-[430px] max-w-7xl items-center px-5 py-12 sm:min-h-[500px] sm:px-8">
@@ -73,12 +73,12 @@ export function HomeCarousel({ properties }: { properties: PropertyDTO[] }) {
                   {slide.property.pricePerNight && slide.property.pricePerMonth ? <span className="mx-2 text-white/60">·</span> : null}
                   {slide.property.pricePerMonth ? <>{formatFCFA(slide.property.pricePerMonth)} <span className="text-sm font-semibold">/ mois</span></> : null}
                 </p>
-                <Link href={`/logement/${slide.property.slug}`} className="mt-7 inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-extrabold text-[#0a3f44] shadow-lg transition hover:bg-teal-50">
+                <span className="mt-7 inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-extrabold text-[#0a3f44] shadow-lg transition group-hover:bg-teal-50">
                   Voir ce logement <ArrowRight size={17} />
-                </Link>
+                </span>
               </div>
             </div>
-          </div>
+          </Link>
         )}
         {slides.length > 1 && (
           <>
