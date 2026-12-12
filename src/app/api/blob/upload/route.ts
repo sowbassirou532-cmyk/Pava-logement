@@ -11,11 +11,10 @@ export async function POST(request: Request) {
       onBeforeGenerateToken: async (pathname) => {
         return {
           allowedContentTypes: [
-            "image/jpeg",
-            "image/png",
-            "image/webp",
+            "image/jpeg", "image/png", "image/webp",
+            "video/mp4", "video/webm",
           ],
-          maximumSizeInBytes: 8 * 1024 * 1024,
+          maximumSizeInBytes: 50 * 1024 * 1024,
           addRandomSuffix: true,
           validUntil: Date.now() + 15 * 60 * 1000,
           tokenPayload: JSON.stringify({
@@ -36,7 +35,7 @@ export async function POST(request: Request) {
 
     return Response.json(
       {
-        error: "Impossible de préparer l'envoi de la photo.",
+        error: "Impossible de préparer l'envoi du média.",
       },
       { status: 400 }
     );
