@@ -177,8 +177,8 @@ async function approveLead(formData: FormData) {
       Number(lead.bedrooms || 1) * 2
     ),
     description: lead.message || null,
-    amenities: lead.furnished ? [lead.furnished] : [],
-    images: propertyImages,
+    amenities: lead.furnished ? [lead.furnished] : [],    images: propertyImages,
+    video: lead.video || null,
     serviceMode: lead.serviceMode === "publication" ? "publication" : "accompagnement",
     ownerWhatsapp: lead.serviceMode === "publication" ? lead.phone : null,
     isAvailable: true,
@@ -296,9 +296,11 @@ export default async function AdminPage() {
         (url): url is string => Boolean(url)
       );
 
+      const videoPreview = lead.video ? await getPrivatePreviewUrl(lead.video) : null;
       return {
         lead,
         previews,
+        videoPreview,
       };
     })
   );
@@ -357,8 +359,7 @@ export default async function AdminPage() {
               label: "Refusés",
             },
             {
-              value: bookingsRows.length,
-              label: "Réservations",
+              value: bookingsRows.length,              label: "Réservations",
             },
           ].map((item, index) => (
             <div
@@ -395,7 +396,7 @@ export default async function AdminPage() {
 
           <div className="mt-4 space-y-5">
             {pendingWithPreviews.map(
-              ({ lead, previews }) => {
+              ({ lead, previews, videoPreview }) => {
                 const prices = [];
 
                 if (lead.pricePerNight) {
@@ -537,8 +538,7 @@ export default async function AdminPage() {
 
                           <p className="mt-1.5 whitespace-pre-line text-[13px] leading-relaxed text-slate-700">
                             {lead.message ||
-                              "Aucune description."}
-                          </p>
+                              "Aucune description."}                          </p>
                         </div>
                       </div>
 
@@ -547,10 +547,7 @@ export default async function AdminPage() {
                           <div className="inline-flex items-center gap-2 text-[13px] font-extrabold text-slate-700">
                             <ImageIcon size={16} />
 
-                            {previews.length} photo
-                            {previews.length > 1
-                              ? "s"
-                              : ""}
+                            {previews.length} photo{previews.length > 1 ? "s" : ""}{lead.video ? " · 1 vidéo" : ""}
                           </div>
 
                           <span className="text-[12px] text-slate-400">
@@ -596,6 +593,13 @@ export default async function AdminPage() {
                             Aucune photo disponible.
                           </div>
                         )}
+
+                        {videoPreview ? (
+                          <div className="mt-3 overflow-hidden rounded-xl border bg-black">
+                            <video src={videoPreview} controls preload="metadata" className="w-full" />
+                            <p className="bg-white px-3 py-2 text-xs font-semibold text-slate-600">Vidéo privée · aperçu de vérification</p>
+                          </div>
+                        ) : null}
 
                         <div className="mt-4 space-y-2">
                           <form
@@ -717,8 +721,7 @@ export default async function AdminPage() {
                     </td>
 
                     <td className="whitespace-nowrap px-4 py-2.5">
-                      {booking.checkIn || "—"} →{" "}
-                      {booking.checkOut || "—"}
+                      {booking.checkIn || "—"} →{" "}                      {booking.checkOut || "—"}
                     </td>
 
                     <td className="px-4 py-2.5 font-bold">
