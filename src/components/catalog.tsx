@@ -227,9 +227,9 @@ export function Catalog({ initial }: { initial: PropertyDTO[] }) {
             onChange={(e) => handleStayChange(e.target.value)}
             className="rounded-2xl bg-slate-50 border px-4 py-3 text-[14px] font-semibold outline-none focus:border-[#006b75]"
           >
-            <option value="all">Court + Long séjour</option>
+            <option value="all">Courte durée + Location mensuelle</option>
             <option value="court">Court séjour (nuit)</option>
-            <option value="long">Long séjour (mois)</option>
+            <option value="long">Location mensuelle (mois)</option>
           </select>
 
           <select
@@ -366,7 +366,7 @@ export function Catalog({ initial }: { initial: PropertyDTO[] }) {
           </h2>
 
           <p className="mt-2 max-w-2xl text-[15px] text-slate-600 leading-relaxed">
-            Consultez les logements proposés pour un court ou un long séjour.
+            Consultez les logements proposés pour un court ou un location mensuelle.
             Les informations affichées correspondent aux éléments transmis et
             examinés avant publication.
           </p>
@@ -1055,7 +1055,7 @@ export function PropertyModal({
                           : "text-slate-500"
                       }`}
                     >
-                      Long séjour
+                      Location mensuelle
                     </button>
                   ) : null}
                 </div>
