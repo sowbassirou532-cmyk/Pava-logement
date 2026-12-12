@@ -7,7 +7,7 @@ import {
   Footer,
   WhatsAppFloat,
 } from "@/components/site-chrome";
-import { Hero } from "@/components/hero";
+import { HomeCarousel } from "@/components/home-carousel";
 import { Catalog } from "@/components/catalog";
 import {
   StayModes,
@@ -109,7 +109,7 @@ export default async function HomePage() {
       <Navbar />
 
       <main>
-        <Hero />
+        <HomeCarousel properties={initial} />
         <Catalog initial={initial} />
         <StayModes />
         <GestionLocative />
