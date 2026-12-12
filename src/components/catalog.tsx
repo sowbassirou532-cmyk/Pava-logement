@@ -228,7 +228,7 @@ export function Catalog({ initial }: { initial: PropertyDTO[] }) {
             className="rounded-2xl bg-slate-50 border px-4 py-3 text-[14px] font-semibold outline-none focus:border-[#006b75]"
           >
             <option value="all">Courte durée + Location mensuelle</option>
-            <option value="court">Court séjour (nuit)</option>
+            <option value="court">Courte durée (nuit)</option>
             <option value="long">Location mensuelle (mois)</option>
           </select>
 
@@ -1041,7 +1041,7 @@ export function PropertyModal({
                           : "text-slate-500"
                       }`}
                     >
-                      Court séjour
+                      Courte durée
                     </button>
                   ) : null}
 
