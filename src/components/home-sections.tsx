@@ -274,36 +274,9 @@ export function GestionLocative() {
         videoUrl = uploaded.find((item) => item.isVideo)?.url || null;
       }
 
-      const stayLabel =
-        form.stayType === "court"
-          ? "Court séjour"
-          : form.stayType === "long"
-          ? "Long séjour"
-          : "Court + long séjour";
-
-      const details = [
-        "===== DEMANDE AJOUT DE LOGEMENT =====",
-        `Type de séjour : ${stayLabel}`,
-        `Prix / nuit : ${
-          form.pricePerNight || "Non renseigné"
-        } FCFA`,
-        `Prix / mois : ${
-          form.pricePerMonth || "Non renseigné"
-        } FCFA`,
-        `Chambres : ${form.bedrooms}`,
-        `Salles de bain : ${form.bathrooms}`,
-        `Surface : ${
-          form.surfaceM2 || "Non renseignée"
-        } m²`,
-        `Meublé : ${form.furnished}`,
-        `Disponible à partir du : ${
-          form.availableFrom || "Non renseigné"
-        }`,
-        `Nombre de médias envoyés : ${selectedFiles.length} (${imageUrls.length} photo(s), ${videoUrl ? "1 vidéo" : "aucune vidéo"})`,
-        "",
-        "Description :",
-        form.message || "Aucune description",
-      ].join("\n");
+      // Store only the owner's actual description as the message.
+      // All property details are already sent as separate structured fields below.
+      const ownerDescription = form.message.trim();
 
       const res = await fetch(
         "/api/owner-leads",
@@ -328,7 +301,7 @@ export function GestionLocative() {
             surfaceM2: form.surfaceM2,
             furnished: form.furnished,
             availableFrom: form.availableFrom,
-            message: details,
+            message: ownerDescription,
             images: imageUrls,
             video: videoUrl,
           }),
