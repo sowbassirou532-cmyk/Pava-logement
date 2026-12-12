@@ -31,8 +31,8 @@ export default function PropertyGallery({ images, title, neighborhood, typeLabel
             <div className="grid grid-cols-2 gap-2">
               {[1, 2, 3, 4].map((index) => (
                 <button key={index} type="button" onClick={() => open(index)}
-                  className="group relative h-[125px] sm:h-[174px] md:h-[241px] overflow-hidden rounded-2xl bg-slate-100"
-                  aria-label={images[index] ? `Agrandir la photo ${index + 1}` : "Photo non disponible"}>
+                  className="group relative h-[125px] sm:h-[174px] md:h-[241px] overflow-hidden rounded-2xl bg-slate-100 disabled:cursor-default"
+                  disabled={!images[index]} aria-label={images[index] ? `Agrandir la photo ${index + 1}` : "Photo non disponible"}>
                   {images[index] ? <img src={images[index]} alt={`${title} ${index + 1}`} className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]" loading="lazy" /> : <span className="flex h-full items-center justify-center text-slate-300"><Images size={26} /></span>}
                   {index === 3 && count > 5 ? <span className="absolute inset-0 flex items-center justify-center bg-slate-950/55 text-sm font-extrabold text-white">+{count - 5} photos</span> : null}
                 </button>
