@@ -4,6 +4,7 @@ import { eq } from "drizzle-orm";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Navbar, TopBar, Footer, WhatsAppFloat } from "@/components/site-chrome";
+import PropertyGallery from "@/components/property-gallery";
 import { CONTACT, WHATSAPP_LINK, formatFCFA, TYPE_LABELS } from "@/lib/site";
 import { MapPin, BedDouble, Bath, Ruler, Users, Check, ArrowLeft, MessageCircle, Video } from "lucide-react";
 import { issueSignedToken, presignUrl } from "@vercel/blob";
@@ -43,7 +44,8 @@ export default async function DetailPage({ params }: { params: Promise<{ slug: s
   const { slug } = await params;
   const [p] = await db.select().from(properties).where(eq(properties.slug, slug)).limit(1);
   if (!p) notFound();
-  const images = (p.images as string[]) || [];
+  const rawImages = (p.images as string[]) || [];
+  const images = (await Promise.all(rawImages.map((url) => getPrivateMediaUrl(url)))).filter((url): url is string => Boolean(url));
   const videoUrl = await getPrivateMediaUrl(p.video || null);
   const amenities = (p.amenities as string[]) || [];
 
@@ -56,19 +58,7 @@ export default async function DetailPage({ params }: { params: Promise<{ slug: s
           <ArrowLeft size={16} /> Retour aux logements
         </Link>
         <div className="mt-4 overflow-hidden rounded-3xl bg-white border shadow-sm">
-          <div className="grid md:grid-cols-2 gap-0">
-            <div className="relative h-[300px] md:h-[440px] bg-slate-100">
-              {images[0] && <img src={images[0]} alt={p.title} className="h-full w-full object-cover" />}
-              <span className="absolute top-4 left-4 rounded-full bg-white/95 px-3.5 py-1.5 text-[13px] font-extrabold">{TYPE_LABELS[p.type]} · {p.neighborhood}</span>
-            </div>
-            <div className="grid grid-cols-2 gap-2 p-2">
-              {[1, 2, 3, 4].map((i) => (
-                <div key={i} className="relative h-[145px] md:h-[216px] overflow-hidden rounded-2xl bg-slate-100">
-                  {images[i] && <img src={images[i]} alt={`${p.title} ${i}`} className="h-full w-full object-cover" loading="lazy" />}
-                </div>
-              ))}
-            </div>
-          </div>
+          <PropertyGallery images={images} title={p.title} neighborhood={p.neighborhood} typeLabel={TYPE_LABELS[p.type]} />
           {videoUrl ? (
             <section className="border-t bg-slate-950 p-4 sm:p-6">
               <div className="mx-auto max-w-4xl">
