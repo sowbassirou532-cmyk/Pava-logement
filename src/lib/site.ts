@@ -28,7 +28,7 @@ export const TYPE_LABELS: Record<string, string> = {
 };
 
 export const STAY_LABELS: Record<string, string> = {
-  court: "Court séjour",
+  court: "Courte durée",
   long: "Location mensuelle",
   both: "Courte durée & location mensuelle",
 };
