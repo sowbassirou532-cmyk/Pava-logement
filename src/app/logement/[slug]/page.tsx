@@ -13,7 +13,7 @@ async function getPrivateMediaUrl(url: string | null) {
   try {
     const sourceUrl = new URL(url);
     if (!sourceUrl.hostname.includes(".blob.vercel-storage.com")) return url;
-    const pathname = decodeURIComponent(sourceUrl.pathname).replace(/^\\/+/, "");
+    const pathname = decodeURIComponent(sourceUrl.pathname).replace(/^\/+/, "");
     const validUntil = Date.now() + 24 * 60 * 60 * 1000;
     const token = await issueSignedToken({ pathname, operations: ["get"], validUntil });
     const result = await presignUrl(token, { pathname, operation: "get", access: "private", validUntil });
