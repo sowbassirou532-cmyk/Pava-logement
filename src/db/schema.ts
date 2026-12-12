@@ -27,6 +27,7 @@ export const properties = pgTable("properties", {
   description: text("description"),
   amenities: jsonb("amenities").$type<string[]>().default([]),
   images: jsonb("images").$type<string[]>().default([]),
+  video: text("video"),
   isAvailable: boolean("is_available").default(true),
   isFeatured: boolean("is_featured").default(false),
   serviceMode: varchar("service_mode", { length: 30 }).notNull().default("accompagnement"),
@@ -88,6 +89,7 @@ export const ownerLeads = pgTable("owner_leads", {
   message: text("message"),
 
   images: jsonb("images").$type<string[]>().default([]),
+  video: text("video"),
 
   status: varchar("status", { length: 30 }).default("pending"),
   reviewNotes: text("review_notes"),
