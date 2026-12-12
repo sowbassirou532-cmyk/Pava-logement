@@ -177,8 +177,7 @@ export function GestionLocative() {
       [key]: value,
     }));
   };
-  const handleFiles = (files: FileList | null) => {
-    if (!files) return;
+  const handleFiles = (files: FileList | null) => {    if (!files) return;
 
     const incoming = Array.from(files);
 
@@ -300,7 +299,7 @@ export function GestionLocative() {
         `Disponible à partir du : ${
           form.availableFrom || "Non renseigné"
         }`,
-        `Nombre de photos envoyées : ${imageUrls.length}`,
+        `Nombre de médias envoyés : ${selectedFiles.length} (${imageUrls.length} photo(s), ${videoUrl ? "1 vidéo" : "aucune vidéo"})`,
         "",
         "Description :",
         form.message || "Aucune description",
@@ -357,8 +356,7 @@ export function GestionLocative() {
 
   const whatsappMessage =
     `Bonjour PAVA LOGEMENT, je souhaite proposer un logement.\n\n` +
-    `Nom : ${form.fullName || "..."}\n` +
-    `Téléphone : ${form.phone || "..."}\n` +    `Type : ${form.propertyType || "..."}\n` +
+    `Nom : ${form.fullName || "..."}\n` +    `Téléphone : ${form.phone || "..."}\n` +    `Type : ${form.propertyType || "..."}\n` +
     `Quartier : ${form.neighborhood || "..."}\n` +
     `Séjour : ${
       form.stayType === "court"
@@ -537,8 +535,7 @@ export function GestionLocative() {
                   placeholder="E-mail (optionnel)"
                   value={form.email}
                   onChange={(e) =>
-                    updateForm(                      "email",
-                      e.target.value
+                    updateForm(                      "email",                      e.target.value
                     )
                   }
                   className="mt-3 w-full rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-[14px] outline-none placeholder:text-teal-50/40 focus:border-[#E9B44C]"
@@ -717,8 +714,7 @@ export function GestionLocative() {
                   <option value="long">
                     Long séjour
                   </option>
-                  <option value="both">
-                    Court + long séjour
+                  <option value="both">                    Court + long séjour
                   </option>
                 </select>
 
@@ -822,7 +818,7 @@ export function GestionLocative() {
 
               <div className="border-t border-white/10 pt-4">
                 <p className="text-[13px] font-extrabold uppercase tracking-wider text-[#E9B44C]">
-                  Photos du logement
+                  Photos et vidéo du logement
                 </p>
 
                 <label className="mt-2 flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-white/20 bg-white/[0.04] px-5 py-6 text-center transition hover:bg-white/[0.07]">
@@ -894,11 +890,11 @@ export function GestionLocative() {
                 {sending
                   ? selectedFiles.length > 0
                     ? "Envoi des médias et de la demande…"
-                    : "Envoi de votre demande…"                  : "Envoyer mon logement à PAVA"}
+                    : "Envoi de votre demande…"
+                  : "Envoyer mon logement à PAVA"}
               </button>
 
-              <a
-                href={WHATSAPP_LINK(whatsappMessage)}
+              <a                href={WHATSAPP_LINK(whatsappMessage)}
                 target="_blank"
                 rel="noreferrer"
                 className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#25D366]/50 bg-[#25D366]/10 px-4 py-3 font-extrabold text-[#b8ffd3] transition hover:bg-[#25D366]/20"
@@ -1077,8 +1073,7 @@ export function About() {
         </p>
 
         <button
-          onClick={() => setOpen(!open)}
-          className="mt-5 inline-flex items-center gap-2 rounded-full border-2 border-[#0a3f44] px-6 py-2.5 font-bold text-[#0a3f44] transition hover:bg-[#0a3f44] hover:text-white"
+          onClick={() => setOpen(!open)}          className="mt-5 inline-flex items-center gap-2 rounded-full border-2 border-[#0a3f44] px-6 py-2.5 font-bold text-[#0a3f44] transition hover:bg-[#0a3f44] hover:text-white"
         >
           {open
             ? "Masquer"
@@ -1257,8 +1252,7 @@ export function Faq() {
               onClick={() =>
                 setOpen(
                   open === index ? null : index
-                )
-              }
+                )              }
               className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left text-[15px] font-extrabold text-slate-900"
             >
               {item.q}
