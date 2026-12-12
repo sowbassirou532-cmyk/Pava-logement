@@ -25,6 +25,7 @@ import {
   MessageCircle,
   Sparkles,
   Check,
+  Images,
 } from "lucide-react";
 
 function ratingDisplay(
