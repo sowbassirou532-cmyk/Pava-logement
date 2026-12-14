@@ -22,6 +22,7 @@ import {
   ArrowLeft,
 } from "lucide-react";
 import { issueSignedToken, presignUrl } from "@vercel/blob";
+import PendingNotifications from "./pending-notifications";
 
 export const dynamic = "force-dynamic";
 
@@ -333,10 +334,13 @@ export default async function AdminPage() {
             </p>
           </div>
 
-          <div className="inline-flex items-center gap-2 rounded-full border bg-white px-4 py-2 text-[13px] font-bold text-slate-600 shadow-sm">
-            <Clock3 size={15} />
-            {pendingLeads.length} demande
-            {pendingLeads.length > 1 ? "s" : ""} en attente
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="inline-flex items-center gap-2 rounded-full border bg-white px-4 py-2 text-[13px] font-bold text-slate-600 shadow-sm">
+              <Clock3 size={15} />
+              {pendingLeads.length} demande
+              {pendingLeads.length > 1 ? "s" : ""} en attente
+            </div>
+            <PendingNotifications initialCount={pendingLeads.length} />
           </div>
         </div>
 
