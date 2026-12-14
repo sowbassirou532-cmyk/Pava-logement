@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { db } from "@/db";
 import { ownerLeads } from "@/db/schema";
+import { sendPendingLeadNotification } from "@/lib/notifications";
 
 export async function POST(req: Request) {
   try {
@@ -105,6 +106,13 @@ export async function POST(req: Request) {
         status: "pending",
       })
       .returning();
+
+    // Notification facultative : une panne du service mail ne bloque pas la soumission.
+    try {
+      await sendPendingLeadNotification(row);
+    } catch (notificationError) {
+      console.error("Notification e-mail PAVA non envoyée :", notificationError);
+    }
 
     return NextResponse.json({
       ok: true,
