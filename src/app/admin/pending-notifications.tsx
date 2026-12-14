@@ -9,14 +9,11 @@ type Props = {
 
 export default function PendingNotifications({ initialCount }: Props) {
   const [count, setCount] = useState(initialCount);
-  const [browserPermission, setBrowserPermission] = useState<NotificationPermission | "unsupported">(
-    typeof window !== "undefined" && "Notification" in window
-      ? Notification.permission
-      : "unsupported"
-  );
+  const [browserPermission, setBrowserPermission] = useState<NotificationPermission | "unsupported">("default");
   const [newAlert, setNewAlert] = useState(false);
 
   useEffect(() => {
+    setBrowserPermission("Notification" in window ? Notification.permission : "unsupported");
     let previousCount = initialCount;
 
     const refreshCount = async () => {
