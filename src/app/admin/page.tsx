@@ -381,7 +381,7 @@ export default async function AdminPage() {
           ))}
         </div>
 
-        <section className="mt-7">
+        <section id="demandes-logements" className="mt-7">
           <div className="flex items-end justify-between gap-3">
             <div>
               <p className="text-[12px] font-extrabold uppercase tracking-[0.15em] text-[#006b75]">
