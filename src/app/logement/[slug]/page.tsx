@@ -70,7 +70,7 @@ export default async function DetailPage({ params }: { params: Promise<{ slug: s
           <div className="grid lg:grid-cols-[1.5fr_1fr] gap-8 p-6 sm:p-10">
             <div>
               <h1 className="text-[clamp(1.5rem,3vw,2.2rem)] font-extrabold tracking-tight text-slate-900 leading-tight">{p.title}</h1>
-              <p className="mt-2 flex items-center gap-1.5 font-semibold text-slate-500"><MapPin size={16} /> {p.address ? `${p.address}, ` : ""}{p.neighborhood}, Dakar</p>
+              <p className="mt-2 flex items-center gap-1.5 font-semibold text-slate-500"><MapPin size={16} /> {p.address && /Dakar/i.test(p.address) ? p.address : `${p.address || p.neighborhood}, Dakar`}</p>
               <div className="mt-5 grid grid-cols-4 gap-2 text-center">
                 {[
                   { icon: BedDouble, v: p.bedrooms, l: "Chambres" },
@@ -100,7 +100,7 @@ export default async function DetailPage({ params }: { params: Promise<{ slug: s
                 {p.serviceMode === "publication" && p.ownerWhatsapp ? (
                   <a href={`https://wa.me/${p.ownerWhatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(`Bonjour, je vous contacte au sujet de votre annonce PAVA LOGEMENT : ${p.title} à ${p.neighborhood}. https://pavalogementsn.com/logement/${p.slug}`)}`} target="_blank" rel="noreferrer" className="mt-5 flex items-center justify-center gap-2 rounded-xl bg-[#25D366] py-3.5 font-extrabold text-white hover:brightness-95"><MessageCircle size={18} /> Contacter le propriétaire</a>
                 ) : (
-                  <a href={WHATSAPP_LINK(`Bonjour PAVA LOGEMENT, je souhaite des informations sur : ${p.title} (${p.neighborhood}). Disponible ? https://pavalogementsn.com/logement/${p.slug}`)} target="_blank" rel="noreferrer" className="mt-5 flex items-center justify-center gap-2 rounded-xl bg-[#25D366] py-3.5 font-extrabold text-white hover:brightness-95"><MessageCircle size={18} /> Contacter PAVA</a>
+                  <a href={WHATSAPP_LINK(`Bonjour PAVA LOGEMENT, je souhaite des informations sur le logement ${p.title} à ${p.neighborhood}. Disponible ? https://pavalogementsn.com/logement/${p.slug}`)} target="_blank" rel="noreferrer" className="mt-5 flex items-center justify-center gap-2 rounded-xl bg-[#25D366] py-3.5 font-extrabold text-white hover:brightness-95"><MessageCircle size={18} /> Contacter PAVA</a>
                 )}
                 <p className="mt-3 text-center text-[12px] text-slate-500">Disponibilité et conditions à confirmer avant réservation ou paiement.</p>
                 <p className="mt-3 text-center text-[12px] text-slate-400">Réf : {p.slug} · Agence : {CONTACT.address}</p>
