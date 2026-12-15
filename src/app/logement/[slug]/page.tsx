@@ -49,8 +49,8 @@ export default async function DetailPage({ params }: { params: Promise<{ slug: s
   const videoUrl = await getPrivateMediaUrl(p.video || null);
   const amenities = (p.amenities as string[]) || [];
   // Masquer les récapitulatifs internes de demande propriétaire présents dans certaines anciennes descriptions.
-  const publicDescription = (p.description || "").replace(/DEMANDE AJOUT DE LOGEMENT[\\s\\S]*$/i, "").trim();
-  const displayAddress = p.address && !/^\\d{3,}(?:\\s*,?\\s*Dakar)?$/i.test(p.address.trim())
+  const publicDescription = (p.description || "").replace(/DEMANDE AJOUT DE LOGEMENT[\s\\S]*$/i, "").trim();
+  const displayAddress = p.address && !/^\\d{3,}(?:\s*,?\s*Dakar)?$/i.test(p.address.trim())
     ? (/Dakar/i.test(p.address) ? p.address : `${p.address}, Dakar`)
     : `${p.neighborhood}, Dakar`;
   const locationForMessage = p.title.toLowerCase().includes(p.neighborhood.toLowerCase()) ? p.title : `${p.title} à ${p.neighborhood}`;
