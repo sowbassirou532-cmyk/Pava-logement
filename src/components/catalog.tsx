@@ -366,7 +366,7 @@ export function Catalog({ initial }: { initial: PropertyDTO[] }) {
           </h2>
 
           <p className="mt-2 max-w-2xl text-[15px] text-slate-600 leading-relaxed">
-            Consultez les logements proposés pour un court ou un location mensuelle.
+            Consultez les logements proposés pour un court séjour ou une location mensuelle.
             Les informations affichées correspondent aux éléments transmis et
             examinés avant publication.
           </p>
@@ -470,7 +470,7 @@ export function PropertyCard({
             <img src={img} alt={p.title} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" loading="lazy" />
           </button>
         ) : (
-          <div className="grid h-full place-items-center text-sm font-semibold text-slate-400">Photos à venir</div>
+          <div className="flex h-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-slate-100 to-slate-200 px-5 text-center"><Images size={30} className="text-slate-400" /><p className="text-sm font-bold text-slate-500">Photos non disponibles</p><p className="text-xs text-slate-400">Contactez-nous pour obtenir plus d’informations.</p></div>
         )}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-slate-950/10" />
 
@@ -776,7 +776,7 @@ export function PropertyModal({
 
             <p className="mt-1.5 flex items-center gap-1.5 text-[14px] font-semibold text-slate-500">
               <MapPin size={15} />
-              {p.address || p.neighborhood}, Dakar
+              {p.address && /Dakar/i.test(p.address) ? p.address : `${p.address || p.neighborhood}, Dakar`}
             </p>
 
             <div
