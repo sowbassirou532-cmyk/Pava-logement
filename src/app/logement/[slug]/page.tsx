@@ -49,7 +49,9 @@ export default async function DetailPage({ params }: { params: Promise<{ slug: s
   const videoUrl = await getPrivateMediaUrl(p.video || null);
   const amenities = (p.amenities as string[]) || [];
   // Masquer les récapitulatifs internes de demande propriétaire présents dans certaines anciennes descriptions.
-  const publicDescription = (p.description || "").replace(/DEMANDE AJOUT DE LOGEMENT[\s\S]*$/i, "").trim();
+  const descriptionText = (p.description || "").replace(/[\u00a0]/g, " ");
+  // Si la description contient le formulaire interne, ne pas exposer ce texte brut sur la fiche publique.
+  const publicDescription = /DEMANDE\s+AJOUT\s+DE\s+LOGEMENT/i.test(descriptionText) ? "" : descriptionText.trim();
   // Certaines anciennes annonces ont un code postal seul comme adresse : ne pas l'afficher comme quartier.
   const displayAddress = p.address && !/^\d{3,}(?:\s*,?\s*Dakar)?$/i.test(p.address.trim())
     ? (/Dakar/i.test(p.address) ? p.address : `${p.address}, Dakar`)
