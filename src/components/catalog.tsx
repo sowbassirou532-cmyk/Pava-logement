@@ -276,35 +276,29 @@ export function Catalog({ initial }: { initial: PropertyDTO[] }) {
           </select>
         </div>
 
-        {isCustomBudget && (
-          <div className="mt-3 flex flex-col sm:flex-row sm:items-center gap-2.5">
-            <label className="text-[13px] font-bold text-slate-600">
-              Budget maximum
-              {stay === "court" ? " par nuit" : stay === "long" ? " par mois" : ""}
-            </label>
-
-            <div className="flex items-center gap-2 rounded-2xl bg-slate-50 border px-4 py-2.5 max-w-xs focus-within:border-[#006b75] focus-within:bg-white transition">
-              <input
-                type="text"
-                inputMode="numeric"
-                value={customBudget}
-                onChange={(e) =>
-                  setCustomBudget(
-                    e.target.value.replace(/\D/g, "")
-                  )
-                }
-                placeholder={
-                  stay === "court" ? "Ex. 12000" : stay === "long" ? "Ex. 85000" : "Ex. 100000"
-                }
-                className="w-full bg-transparent outline-none text-[14px] font-semibold"
-              />
-
-              <span className="text-[13px] font-bold text-slate-500 whitespace-nowrap">
-                FCFA{stay === "court" ? " / nuit" : stay === "long" ? " / mois" : ""}
-              </span>
-            </div>
+        <div className="mt-3 flex flex-col sm:flex-row sm:items-center gap-2.5">
+          <label htmlFor="pava-budget-max" className="text-[13px] font-bold text-slate-600 whitespace-nowrap">
+            Budget maximum{stay === "court" ? " / nuit" : stay === "long" ? " / mois" : ""}
+          </label>
+          <div className="flex items-center gap-2 rounded-2xl bg-slate-50 border px-4 py-2.5 w-full sm:max-w-xs focus-within:border-[#006b75] focus-within:bg-white transition">
+            <input
+              id="pava-budget-max"
+              type="text"
+              inputMode="numeric"
+              value={customBudget}
+              onChange={(e) => {
+                const value = e.target.value.replace(/\D/g, "");
+                setCustomBudget(value);
+                setBudget(value ? "custom" : "all");
+              }}
+              placeholder="Ex. 200 000"
+              aria-label="Saisir votre budget maximum en FCFA"
+              className="w-full bg-transparent outline-none text-[14px] font-semibold placeholder:text-slate-400"
+            />
+            <span className="text-[13px] font-bold text-slate-500 whitespace-nowrap">FCFA</span>
           </div>
-        )}
+          <p className="text-[12px] text-slate-500">Les logements à ce prix ou moins s’affichent automatiquement.</p>
+        </div>
 
         <div className="mt-3 flex flex-wrap items-center gap-2 text-[13px]">
           <span className="inline-flex items-center gap-1.5 font-bold text-slate-500">
