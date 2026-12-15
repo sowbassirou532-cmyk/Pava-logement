@@ -454,193 +454,82 @@ export function PropertyCard({
   p: PropertyDTO;
   onOpen: () => void;
 }) {
-  const img = p.images?.[0] || "";
+  const [photoIndex, setPhotoIndex] = useState(0);
+  const photos = p.images?.filter(Boolean) || [];
+  const img = photos[photoIndex] || "";
   const hasReviews = !!p.reviewsCount;
+  const changePhoto = (step: number) => {
+    setPhotoIndex((current) => (current + step + photos.length) % photos.length);
+  };
 
   return (
-    <article className="group overflow-hidden rounded-3xl bg-white border shadow-[0_10px_35px_rgba(6,46,50,0.07)] hover:shadow-[0_20px_60px_rgba(6,46,50,0.14)] hover:-translate-y-1 transition-all duration-300 flex flex-col">
-      <div
-        className="relative h-[240px] overflow-hidden bg-slate-100 cursor-pointer"
-        onClick={onOpen}
-      >
+    <article className="group flex flex-col overflow-hidden rounded-[1.35rem] border border-slate-200/80 bg-white shadow-[0_8px_28px_rgba(6,46,50,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-teal-100 hover:shadow-[0_18px_45px_rgba(6,46,50,0.13)]">
+      <div className="relative h-[235px] overflow-hidden bg-slate-100 sm:h-[250px]">
         {img ? (
-          <img
-            src={img}
-            alt={p.title}
-            className="prop-img h-full w-full object-contain"
-            loading="lazy"
-          />
+          <button type="button" onClick={onOpen} aria-label={`Voir l'annonce ${p.title}`} className="absolute inset-0 h-full w-full">
+            <img src={img} alt={p.title} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" loading="lazy" />
+          </button>
         ) : (
-          <div className="grid h-full place-items-center text-slate-400 font-semibold">
-            Photos à venir
-          </div>
+          <div className="grid h-full place-items-center text-sm font-semibold text-slate-400">Photos à venir</div>
         )}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-slate-950/10" />
 
-        <div className="absolute top-3 left-3 flex gap-2">
-          <span className="rounded-full bg-white/95 backdrop-blur px-3 py-1.5 text-[12px] font-extrabold text-[#0a3f44]">
+        <div className="absolute left-3.5 top-3.5 flex flex-wrap gap-1.5">
+          <span className="rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-extrabold text-[#0a3f44] shadow-sm backdrop-blur">
             {TYPE_LABELS[p.type] || p.type}
           </span>
-
-          {p.isFeatured && (
-            <span className="rounded-full bg-[#E2681B] px-3 py-1.5 text-[12px] font-extrabold text-white">
-              ★ Coup de cœur
-            </span>
-          )}
+          {p.isFeatured ? <span className="rounded-full bg-[#E2681B] px-3 py-1.5 text-[11px] font-extrabold text-white shadow-sm">✦ Coup de cœur</span> : null}
         </div>
 
-        <div className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-black/55 backdrop-blur px-2.5 py-1.5 text-[12px] font-bold text-white">
-          {hasReviews ? (
-            <>
-              <Star
-                size={13}
-                className="fill-amber-300 text-amber-300"
-              />
-
-              {ratingDisplay(p.rating, p.reviewsCount)}
-
-              <span className="font-medium opacity-80">
-                ({p.reviewsCount})
-              </span>
-            </>
-          ) : (
-            "Nouveau"
-          )}
+        <div className="absolute right-3.5 top-3.5 rounded-full bg-slate-950/60 px-2.5 py-1.5 text-[11px] font-bold text-white backdrop-blur">
+          {hasReviews ? <span className="inline-flex items-center gap-1"><Star size={12} className="fill-amber-300 text-amber-300" /> {ratingDisplay(p.rating, p.reviewsCount)} <span className="opacity-75">({p.reviewsCount})</span></span> : "Nouveau"}
         </div>
 
-        <div className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-[#062e32]/85 backdrop-blur px-3 py-1.5 text-[12px] font-bold text-white">
-          <MapPin size={13} />
-          {p.neighborhood}
-        </div>
+        {photos.length > 1 ? (
+          <>
+            <button type="button" aria-label="Photo précédente" onClick={(e) => { e.stopPropagation(); changePhoto(-1); }} className="absolute left-2.5 top-1/2 -translate-y-1/2 rounded-full bg-white/90 p-2 text-slate-800 shadow-md transition hover:bg-white sm:opacity-0 sm:group-hover:opacity-100">
+              <ChevronLeft size={17} />
+            </button>
+            <button type="button" aria-label="Photo suivante" onClick={(e) => { e.stopPropagation(); changePhoto(1); }} className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full bg-white/90 p-2 text-slate-800 shadow-md transition hover:bg-white sm:opacity-0 sm:group-hover:opacity-100">
+              <ChevronRight size={17} />
+            </button>
+            <span className="absolute bottom-3.5 right-3.5 rounded-full bg-slate-950/65 px-2.5 py-1.5 text-[11px] font-bold text-white backdrop-blur">{photoIndex + 1} / {photos.length} photos</span>
+          </>
+        ) : null}
 
-        {p.images && p.images.length > 1 && (
-          <span className="absolute bottom-3 right-3 rounded-full bg-white/90 px-2.5 py-1 text-[12px] font-bold">
-            +{p.images.length - 1} photos
-          </span>
-        )}
+        <div className="absolute bottom-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-full bg-[#062e32]/85 px-3 py-1.5 text-[11px] font-bold text-white shadow-sm backdrop-blur">
+          <MapPin size={12} /> {p.neighborhood}
+        </div>
       </div>
 
-      <div className="flex flex-1 flex-col p-5">
-        <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#006b75]">
-          {STAY_LABELS[p.stayType] || p.stayType}
-        </p>
+      <div className="flex flex-1 flex-col p-4 sm:p-5">
+        <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#006b75]">{STAY_LABELS[p.stayType] || p.stayType}</p>
+        <h3 onClick={onOpen} className="mt-1.5 line-clamp-2 cursor-pointer text-[17px] font-extrabold leading-snug tracking-tight text-slate-900 hover:text-[#006b75]">{p.title}</h3>
 
-        <h3
-          onClick={onOpen}
-          className="mt-1.5 cursor-pointer text-[17px] font-extrabold leading-snug tracking-tight text-slate-900 hover:text-[#006b75] line-clamp-2"
-        >
-          {p.title}
-        </h3>
-
-        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-[13px] font-medium text-slate-600">
-          <span className="inline-flex items-center gap-1.5">
-            <BedDouble
-              size={15}
-              className="text-slate-400"
-            />
-            {p.bedrooms} ch.
-          </span>
-
-          <span className="inline-flex items-center gap-1.5">
-            <Bath
-              size={15}
-              className="text-slate-400"
-            />
-            {p.bathrooms} SDB
-          </span>
-
-          {p.surfaceM2 ? (
-            <span className="inline-flex items-center gap-1.5">
-              <Ruler
-                size={15}
-                className="text-slate-400"
-              />
-              {p.surfaceM2} m²
-            </span>
-          ) : null}
-
-          {p.maxGuests && p.stayType !== "long" ? (
-            <span className="inline-flex items-center gap-1.5">
-              <Users
-                size={15}
-                className="text-slate-400"
-              />
-              {p.maxGuests} pers.
-            </span>
-          ) : null}
+        <div className="mt-3 flex flex-wrap gap-x-3.5 gap-y-2 text-[12px] font-semibold text-slate-600">
+          <span className="inline-flex items-center gap-1.5"><BedDouble size={14} className="text-[#006b75]" /> {p.bedrooms} ch.</span>
+          <span className="inline-flex items-center gap-1.5"><Bath size={14} className="text-[#006b75]" /> {p.bathrooms} SDB</span>
+          {p.surfaceM2 ? <span className="inline-flex items-center gap-1.5"><Ruler size={14} className="text-[#006b75]" /> {p.surfaceM2} m²</span> : null}
+          {p.maxGuests && p.stayType !== "long" ? <span className="inline-flex items-center gap-1.5"><Users size={14} className="text-[#006b75]" /> {p.maxGuests} pers.</span> : null}
         </div>
 
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          {(p.amenities || []).slice(0, 3).map((a, i) => (
-            <span
-              key={i}
-              className="rounded-full bg-teal-50 border border-teal-100 px-2.5 py-1 text-[12px] font-semibold text-teal-900"
-            >
-              {a}
-            </span>
-          ))}
-        </div>
+        {(p.amenities || []).length > 0 ? <div className="mt-3 flex flex-wrap gap-1.5">
+          {(p.amenities || []).slice(0, 2).map((a, i) => <span key={i} className="rounded-full bg-teal-50 px-2.5 py-1 text-[11px] font-semibold text-teal-900">{a}</span>)}
+          {(p.amenities || []).length > 2 ? <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-500">+{p.amenities.length - 2}</span> : null}
+        </div> : null}
 
-        <div className="mt-4 flex items-end justify-between border-t border-dashed pt-4">
-          <div>
-            {p.pricePerNight ? (
-              <p className="text-[15px] font-extrabold text-slate-900">
-                {formatFCFA(p.pricePerNight)}
-
-                <span className="text-[13px] font-medium text-slate-500">
-                  {" "}
-                  / nuit
-                </span>
-              </p>
-            ) : null}
-
-            {p.pricePerMonth ? (
-              <p
-                className={`text-[15px] font-extrabold ${
-                  p.pricePerNight
-                    ? "text-[#E2681B]"
-                    : "text-slate-900"
-                }`}
-              >
-                {formatFCFA(p.pricePerMonth)}
-
-                <span className="text-[13px] font-medium text-slate-500">
-                  {" "}
-                  / mois
-                </span>
-              </p>
-            ) : null}
-
-            {!p.pricePerNight && !p.pricePerMonth ? (
-              <p className="text-[14px] font-bold text-slate-700">
-                Tarif à confirmer
-              </p>
-            ) : null}
+        <div className="mt-auto border-t border-slate-100 pt-4">
+          <div className="min-h-[44px]">
+            {p.pricePerNight ? <p className="text-[17px] font-extrabold tracking-tight text-slate-900">{formatFCFA(p.pricePerNight)} <span className="text-[12px] font-medium text-slate-500">/ nuit</span></p> : null}
+            {p.pricePerMonth ? <p className={`text-[17px] font-extrabold tracking-tight ${p.pricePerNight ? "text-[#E2681B]" : "text-slate-900"}`}>{formatFCFA(p.pricePerMonth)} <span className="text-[12px] font-medium text-slate-500">/ mois</span></p> : null}
+            {!p.pricePerNight && !p.pricePerMonth ? <p className="text-[14px] font-bold text-slate-700">Tarif à confirmer</p> : null}
           </div>
-        </div>
-
-        <div className="mt-4 grid grid-cols-2 gap-2">
-          <button
-            onClick={onOpen}
-            className="rounded-xl bg-[#0a3f44] px-4 py-2.5 text-[14px] font-bold text-white hover:bg-[#006b75] transition"
-          >
-            Détails
-          </button>
-
-          <a
-            href={WHATSAPP_LINK(
-              `Bonjour PAVA LOGEMENT, je suis intéressé par : ${
-                p.title
-              } (${p.neighborhood}). ${propertyPriceText(
-                p
-              )}. Pouvez-vous me confirmer les informations et la disponibilité ?`
-            )}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#25D366] px-4 py-2.5 text-[14px] font-bold text-white hover:brightness-95 transition"
-          >
-            <MessageCircle size={16} />
-            WhatsApp
-          </a>
+          <div className="mt-3 grid grid-cols-[1fr_1.15fr] gap-2">
+            <button type="button" onClick={onOpen} className="inline-flex items-center justify-center rounded-xl border border-[#0a3f44] px-3 py-3 text-[13px] font-extrabold text-[#0a3f44] transition hover:bg-[#0a3f44] hover:text-white">Voir le logement</button>
+            <a href={WHATSAPP_LINK(`Bonjour PAVA LOGEMENT, je suis intéressé par : ${p.title} (${p.neighborhood}). ${propertyPriceText(p)}. Pouvez-vous me confirmer les informations et la disponibilité ?`)} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#25D366] px-3 py-3 text-[13px] font-extrabold text-white shadow-sm transition hover:bg-[#1fbd59]">
+              <MessageCircle size={16} /> Contacter
+            </a>
+          </div>
         </div>
       </div>
     </article>
