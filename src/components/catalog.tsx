@@ -154,12 +154,21 @@ export function Catalog({ initial }: { initial: PropertyDTO[] }) {
     { value: "500000", label: "≤ 500 000 FCFA" },
   ];
 
+  const allStayBudgetOptions = [
+    { value: "50000", label: "≤ 50 000 FCFA" },
+    { value: "100000", label: "≤ 100 000 FCFA" },
+    { value: "150000", label: "≤ 150 000 FCFA" },
+    { value: "200000", label: "≤ 200 000 FCFA" },
+    { value: "300000", label: "≤ 300 000 FCFA" },
+    { value: "500000", label: "≤ 500 000 FCFA" },
+  ];
+
   const currentBudgetOptions =
     stay === "court"
       ? courtBudgetOptions
       : stay === "long"
       ? longBudgetOptions
-      : [];
+      : allStayBudgetOptions;
 
   const resetFilters = () => {
     setType("all");
@@ -242,40 +251,36 @@ export function Catalog({ initial }: { initial: PropertyDTO[] }) {
                 setCustomBudget("");
               }
             }}
-            disabled={stay === "all"}
-            className="rounded-2xl bg-slate-50 border px-4 py-3 text-[14px] font-semibold outline-none focus:border-[#006b75] disabled:cursor-not-allowed disabled:opacity-60"
+            aria-label="Budget maximum"
+            className="rounded-2xl bg-slate-50 border px-4 py-3 text-[14px] font-semibold outline-none focus:border-[#006b75]"
           >
-            {stay === "all" ? (
+            <>
               <option value="all">
-                Choisir le séjour d'abord
+                {stay === "court"
+                  ? "Budget maximum / nuit"
+                  : stay === "long"
+                  ? "Budget maximum / mois"
+                  : "Budget maximum"}
               </option>
-            ) : (
-              <>
-                <option value="all">
-                  {stay === "court"
-                    ? "Tous budgets / nuit"
-                    : "Tous budgets / mois"}
-                </option>
 
-                {currentBudgetOptions.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
-                  </option>
-                ))}
-
-                <option value="custom">
-                  Prix personnalisé
+              {currentBudgetOptions.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
                 </option>
-              </>
-            )}
+              ))}
+
+              <option value="custom">
+                Saisir un budget
+              </option>
+            </>
           </select>
         </div>
 
-        {isCustomBudget && stay !== "all" && (
+        {isCustomBudget && (
           <div className="mt-3 flex flex-col sm:flex-row sm:items-center gap-2.5">
             <label className="text-[13px] font-bold text-slate-600">
-              Budget maximum{" "}
-              {stay === "court" ? "par nuit" : "par mois"}
+              Budget maximum
+              {stay === "court" ? " par nuit" : stay === "long" ? " par mois" : ""}
             </label>
 
             <div className="flex items-center gap-2 rounded-2xl bg-slate-50 border px-4 py-2.5 max-w-xs focus-within:border-[#006b75] focus-within:bg-white transition">
@@ -289,13 +294,13 @@ export function Catalog({ initial }: { initial: PropertyDTO[] }) {
                   )
                 }
                 placeholder={
-                  stay === "court" ? "Ex. 12000" : "Ex. 85000"
+                  stay === "court" ? "Ex. 12000" : stay === "long" ? "Ex. 85000" : "Ex. 100000"
                 }
                 className="w-full bg-transparent outline-none text-[14px] font-semibold"
               />
 
               <span className="text-[13px] font-bold text-slate-500 whitespace-nowrap">
-                FCFA / {stay === "court" ? "nuit" : "mois"}
+                FCFA{stay === "court" ? " / nuit" : stay === "long" ? " / mois" : ""}
               </span>
             </div>
           </div>
