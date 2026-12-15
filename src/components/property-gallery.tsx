@@ -18,10 +18,10 @@ export default function PropertyGallery({ images, title, neighborhood, typeLabel
 
   if (count === 0) {
     return (
-      <section className="flex min-h-[220px] items-center justify-center bg-slate-50 p-8 text-center">
-        <div className="text-slate-500">
-          <Images size={30} className="mx-auto mb-3 text-slate-300" />
-          <p className="font-semibold">Aucune photo disponible pour le moment</p>
+      <section className="flex min-h-[220px] items-center justify-center bg-gradient-to-br from-[#0a3f44] via-[#14545a] to-[#e2681b]/80 p-8 text-center">
+        <div className="max-w-md text-white">
+          <Images size={34} className="mx-auto mb-3 text-white/70" />
+          <p className="font-extrabold">Photos non disponibles</p>\n          <p className="mt-2 text-sm leading-relaxed text-white/80">Contactez-nous pour obtenir plus d’informations sur ce logement.</p>
         </div>
       </section>
     );
