@@ -49,11 +49,14 @@ export default async function DetailPage({ params }: { params: Promise<{ slug: s
   const videoUrl = await getPrivateMediaUrl(p.video || null);
   const amenities = (p.amenities as string[]) || [];
   // Masquer les récapitulatifs internes de demande propriétaire présents dans certaines anciennes descriptions.
-  const publicDescription = (p.description || "").replace(/DEMANDE AJOUT DE LOGEMENT[\s\\S]*$/i, "").trim();
-  const displayAddress = p.address && !/^\\d{3,}(?:\s*,?\s*Dakar)?$/i.test(p.address.trim())
+  const publicDescription = (p.description || "").replace(/DEMANDE AJOUT DE LOGEMENT[\s\S]*$/i, "").trim();
+  // Certaines anciennes annonces ont un code postal seul comme adresse : ne pas l'afficher comme quartier.
+  const displayAddress = p.address && !/^\d{3,}(?:\s*,?\s*Dakar)?$/i.test(p.address.trim())
     ? (/Dakar/i.test(p.address) ? p.address : `${p.address}, Dakar`)
     : `${p.neighborhood}, Dakar`;
-  const locationForMessage = p.title.toLowerCase().includes(p.neighborhood.toLowerCase()) ? p.title : `${p.title} à ${p.neighborhood}`;
+  // Évite d'ajouter le quartier une seconde fois si le titre le contient déjà.
+  const titleHasNeighborhood = p.title.toLocaleLowerCase().includes(p.neighborhood.toLocaleLowerCase());
+  const locationForMessage = titleHasNeighborhood ? p.title : `${p.title} à ${p.neighborhood}`;
 
   return (
     <div className="min-h-screen bg-[#faf7f1]">
